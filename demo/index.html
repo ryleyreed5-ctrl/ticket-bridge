@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ticket Bridge demo</title>
+<meta name="description" content="A guided, clickable demo of Ticket Bridge, the safe way to buy and resell tickets in Minnesota.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M13 9H51a9 9 0 0 1 9 9v8a6 6 0 0 0 0 12v8a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9v-8a6 6 0 0 0 0-12v-8a9 9 0 0 1 9-9z' fill='%236D28D9'/%3E%3Cpath d='M12.5 44.5h39' stroke='%23FF3D8B' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#160B2E;color:#fff;font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif}
+a{color:#FF8FBE}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;border:1.5px solid #4c3a7a;background:transparent;color:#fff;min-height:44px;padding:0 18px}
+button:focus-visible,a:focus-visible{outline:3px solid #FF8FBE;outline-offset:2px}
+.go{background:#6D28D9;border-color:#6D28D9}.go:hover{background:#5B21B6}
+#panel{position:fixed;z-index:5;background:#160B2E}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{font-weight:600;color:#cfc4ea;font-size:13px;margin-left:auto;background:#2a1a4f;border-radius:999px;padding:3px 10px}
+.count{color:#FF8FBE;font-weight:700;font-size:14px;margin:0}
+.prog{display:flex;gap:5px;margin:8px 0 0}
+.prog i{flex:1;height:5px;border-radius:3px;background:#3a2a63}
+.prog i.on{background:#FF3D8B}
+h1{font-size:24px;line-height:1.15;margin:6px 0 0;font-weight:800}
+.do{margin:10px 0 0;font-size:16.5px;color:#fff}
+.do b{color:#FF8FBE}
+.why{margin:14px 0 0;background:#24164a;border-radius:14px;padding:14px 16px;font-size:15px;color:#e4dbfa}
+.why strong{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+.acts{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:4px}
+.list button{width:100%;text-align:left;border:0;border-radius:12px;min-height:40px;padding:6px 12px;font-weight:600;color:#cfc4ea;display:flex;gap:10px;align-items:center}
+.list button:hover{background:#24164a}
+.list button.on{background:#2e1c5e;color:#fff}
+.list span{width:24px;height:24px;border-radius:50%;background:#3a2a63;display:grid;place-items:center;font-size:12px;flex:none}
+.list button.on span{background:#FF3D8B}
+.list .x span{background:transparent;border:1.5px solid #4c3a7a}
+.lbl{color:#8f83b0;font-size:12.5px;font-weight:700;margin:14px 0 2px 12px}
+.note{color:#8f83b0;font-size:13px;margin:18px 0 0}
+iframe{position:fixed;border:0;background:#fff}
+#more{display:none}
+/* desktop: guide on the left */
+@media(min-width:960px){
+  #panel{left:0;top:0;bottom:0;width:360px;padding:26px 24px;overflow:auto;border-right:3px solid #FF3D8B}
+  .prog{margin-top:18px}
+  .count{margin-top:22px}
+  iframe{left:360px;top:0;right:0;width:calc(100% - 360px);height:100%}
+}
+/* phone and tablet: guide on top */
+@media(max-width:959px){
+  #panel{left:0;right:0;top:0;padding:10px 14px 10px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:3px solid #FF3D8B;max-height:100%;overflow:auto}
+  .brand{font-size:15px}.brand svg{width:24px;height:24px}
+  .row{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:8px}
+  h1{font-size:18px;margin:2px 0 0}
+  .do{font-size:15px;margin:4px 0 0}
+  .why{margin:8px 0 0;padding:10px 12px;font-size:14px}
+  .acts{margin:8px 0 0}
+  .acts button{min-height:40px;padding:0 14px;font-size:14px}
+  .list,.note,.lbl{display:none}
+  #panel.open .list,#panel.open .note,#panel.open .lbl{display:grid}
+  #panel.open .lbl,#panel.open .note{display:block}
+  #more{display:inline-flex;align-items:center}
+  #panel:not(.open) .why{display:none}
+  iframe{left:0;right:0;bottom:0;width:100%}
+}
+#intro{position:fixed;inset:0;z-index:9;background:rgba(14,6,32,.82);display:grid;place-items:center;padding:20px}
+#intro[hidden]{display:none}
+.box{background:#fff;color:#17122B;border-radius:24px;max-width:520px;width:100%;padding:30px}
+.box h2{font-size:28px;line-height:1.1;margin:0 0 10px;font-weight:800}
+.box p{margin:0 0 12px;color:#5F5A72}
+.box ol{margin:4px 0 20px;padding-left:22px;color:#17122B}
+.box li{margin:4px 0}
+.box .go{color:#fff;width:100%;min-height:52px;font-size:17px}
+.box small{display:block;text-align:center;color:#5F5A72;margin-top:12px;font-size:13.5px}
+@media(max-width:600px){.box{padding:22px}.box h2{font-size:23px}}
+</style>
+</head>
+<body>
+<aside id="panel" aria-label="Demo guide">
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 9H51a9 9 0 0 1 9 9v8a6 6 0 0 0 0 12v8a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9v-8a6 6 0 0 0 0-12v-8a9 9 0 0 1 9-9z" fill="#6D28D9"/><path d="M17.5 43v-3.5c0-9.6 6.6-17 14.5-17s14.5 7.4 14.5 17V43" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M12.5 44.5h39" stroke="#FF3D8B" stroke-width="5.5" stroke-linecap="round"/></svg>Ticket Bridge<small>Demo</small></div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <p class="count" id="count">Step 1 of 6</p>
+  <h1 id="title">Pick a game</h1>
+  <p class="do" id="do">Tap a game, like <b>Vikings vs. Packers</b>.</p>
+  <div class="why" id="why"></div>
+  <div class="acts">
+    <button class="go" id="next">Next step</button>
+    <button id="back">Back</button>
+    <button id="more" aria-expanded="false">All steps</button>
+  </div>
+  <p class="lbl">The tour</p>
+  <ul class="list" id="list"></ul>
+  <p class="lbl">Also try</p>
+  <ul class="list" id="extras"></ul>
+  <p class="note">Sample events, a fake card and no real money. <a href="#" id="restart">Start over</a> · <a href="../">Overview</a></p>
+</aside>
+<iframe id="app" title="Ticket Bridge website, demo" src="screens/home.html"></iframe>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="box">
+    <h2 id="introTitle">See how Ticket Bridge keeps fans safe</h2>
+    <p>Ticket Bridge is a website for buying and reselling tickets in Minnesota. The buyer's money waits with Ticket Bridge until the tickets arrive, so nobody gets scammed.</p>
+    <p>In this short tour you play both sides:</p>
+    <ol>
+      <li>A fan buying two Vikings tickets</li>
+      <li>The seller sending those tickets</li>
+      <li>The fan confirming, so the seller gets paid</li>
+    </ol>
+    <button class="go" id="start">Start the tour</button>
+    <small>Sample events, a fake card and no real money. Follow the tips beside the website.</small>
+  </div>
+</div>
+
+<script>
+{
+  const U = (o) => Object.assign({ u: '1', o: '', b: '' }, o);
+  const STEPS = [
+    { t: 'Pick a game', go: ['home', U({ u: '0' })], why: 'Every listing says which official site the tickets will move through, like Ticketmaster or AXS. No PDFs or screenshots are allowed.' },
+    { t: 'Make an account', go: ['signup', U({ u: '0', b: '1' })], why: 'Every buyer and seller has a real account, so every order has a name on it.' },
+    { t: 'Pay with the test card', go: ['checkout', U()], why: 'The buyer pays Ticket Bridge, never a stranger. The full total, fees included, shows before paying.' },
+    { t: 'The money is held', go: ['order-held', U({ o: 'held' })], why: 'The seller can\u2019t touch the money yet. It waits safely until the tickets arrive.' },
+    { t: 'The seller sends the tickets', go: ['seller-order', U({ o: 'held' })], why: 'Tickets must move by official transfer, straight into the buyer\u2019s own account, so they can\u2019t be faked or sold twice.' },
+    { t: 'Confirm, then the seller is paid', go: ['order-sent', U({ o: 'sent' })], why: 'The seller is paid only after the buyer confirms, or automatically after a short wait if no problem is reported.' }
+  ];
+  const EXTRAS = [
+    { t: 'What if tickets never arrive?', go: ['order-sent', U({ o: 'sent' })], why: 'Tapping Report a problem freezes the seller\u2019s payout. If the tickets never come, the buyer gets a full refund.' },
+    { t: 'Sell your own tickets', go: ['sell', U()], why: 'Sellers confirm who they are, list in a minute and get paid once the buyer confirms.' }
+  ];
+  // what to tap on each screen, and which step it belongs to
+  const SCREENS = {
+    home: [0, 'Tap a game, like <b>Vikings vs. Packers</b>, or search for one.'],
+    events: [0, 'Open <b>Vikings vs. Packers</b>.'],
+    event: [0, 'Pick any listing and tap <b>Buy</b>.'],
+    how: [0, 'This page explains the safety rules. Tap <b>Next step</b> to keep going.'],
+    signup: [1, 'The details are filled in for you. Tap <b>Create account</b>.'],
+    login: [1, 'The details are filled in for you. Tap <b>Log in</b>.'],
+    checkout: [2, 'Check the total, then tap <b>Continue to secure payment</b>.'],
+    pay: [2, 'A fake test card is filled in. Tap <b>Pay</b>.'],
+    'order-held': [3, 'This is the buyer\u2019s order. It says the money is <b>held</b>. Tap <b>Next step</b> to see the seller\u2019s side.'],
+    'seller-order': [4, 'You\u2019re the seller now. After sending the tickets in the official app, tap <b>I\u2019ve sent the tickets</b>.'],
+    'seller-order-sent': [4, 'Sent. The seller still isn\u2019t paid. Tap <b>Next step</b> to go back to the buyer.'],
+    'order-sent': [5, 'Tickets in your account? Tap <b>Yes, I have my tickets</b>. Or scroll down and tap <b>Report problem</b> to see what happens.'],
+    'order-done': [5, 'Done. The seller gets paid now. That\u2019s the whole flow.', 'Tour finished'],
+    orders: [5, 'These are your tickets and orders.'],
+    'order-dispute': [-1, 'Problem reported. The seller\u2019s payout is <b>frozen</b> while the team reviews it.', 0],
+    sell: [-2, 'The details are filled in. Tap <b>List my tickets</b>.', 1],
+    'sell-listings': [-2, 'Your listings. Sellers can change a price or take a listing down.', 1]
+  };
+  const $ = (id) => document.getElementById(id);
+  const app = $('app'), panel = $('panel');
+  let cur = 0;
+  const send = (s, st) => { try { app.contentWindow.postMessage({ tbGo: s, st }, '*'); } catch (e) { app.src = 'screens/' + s + '.html'; } };
+  const jump = (it) => send(it.go[0], it.go[1]);
+  const fit = () => { if (innerWidth < 960) { app.style.top = panel.offsetHeight + 'px'; app.style.height = (innerHeight - panel.offsetHeight) + 'px'; } else { app.style.top = ''; app.style.height = ''; } };
+  $('prog').innerHTML = STEPS.map(() => '<i></i>').join('');
+  $('list').innerHTML = STEPS.map((s, i) => `<li><button data-i="${i}"><span>${i + 1}</span>${s.t}</button></li>`).join('');
+  $('extras').innerHTML = EXTRAS.map((s, i) => `<li><button class="x" data-x="${i}"><span>+</span>${s.t}</button></li>`).join('');
+  function show(name) {
+    const m = SCREENS[name] || [cur, 'Tap around. Everything here is sample data.'];
+    const extra = m[0] < 0 ? EXTRAS[m[2]] : null;
+    if (!extra) cur = m[0];
+    const s = extra || STEPS[cur];
+    $('count').textContent = extra ? 'Extra' : (m[2] || `Step ${cur + 1} of ${STEPS.length}`);
+    $('title').textContent = s.t;
+    $('do').innerHTML = m[1];
+    $('why').innerHTML = '<strong>Why this keeps fans safe</strong>' + s.why;
+    document.querySelectorAll('#prog i').forEach((b, i) => b.classList.toggle('on', !extra && i <= cur));
+    document.querySelectorAll('#list button').forEach((b) => b.classList.toggle('on', !extra && +b.dataset.i === cur));
+    document.querySelectorAll('#extras button').forEach((b) => b.classList.toggle('on', !!extra && EXTRAS[+b.dataset.x] === extra));
+    const last = !extra && cur === STEPS.length - 1;
+    $('next').textContent = extra ? 'Back to the tour' : last ? 'Try selling' : 'Next step';
+    $('back').hidden = !extra && cur === 0;
+    fit();
+  }
+  $('next').onclick = () => { const t = $('title').textContent; const isExtra = EXTRAS.some((x) => x.t === t); if (isExtra) return jump(STEPS[0]); if (cur === STEPS.length - 1) return jump(EXTRAS[1]); jump(STEPS[cur + 1]); };
+  $('back').onclick = () => jump(STEPS[Math.max(0, cur - (EXTRAS.some((x) => x.t === $('title').textContent) ? 0 : 1))]);
+  $('list').onclick = (e) => { const b = e.target.closest('button'); if (b) { jump(STEPS[+b.dataset.i]); panel.classList.remove('open'); $('more').setAttribute('aria-expanded', 'false'); } };
+  $('extras').onclick = (e) => { const b = e.target.closest('button'); if (b) { jump(EXTRAS[+b.dataset.x]); panel.classList.remove('open'); $('more').setAttribute('aria-expanded', 'false'); } };
+  $('more').onclick = () => { const o = panel.classList.toggle('open'); $('more').setAttribute('aria-expanded', String(o)); $('more').textContent = o ? 'Hide steps' : 'All steps'; fit(); };
+  $('restart').onclick = (e) => { e.preventDefault(); jump(STEPS[0]); $('intro').hidden = false; $('start').focus(); };
+  $('start').onclick = () => { $('intro').hidden = true; app.focus(); };
+  addEventListener('message', (e) => { if (e.source === app.contentWindow && e.data && e.data.tbScreen) show(e.data.tbScreen); });
+  addEventListener('resize', fit);
+  show('home'); $('start').focus();
+}
+</script>
+</body>
+</html>

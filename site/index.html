@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Bridge | Safe Ticket Resale in Minnesota | Buy and Sell Tickets</title>
+<meta name="description" content="Buy and sell tickets in Minnesota without getting scammed. Ticket Bridge holds the payment until the ticket arrives by verified transfer. Concerts, sports and shows in Minneapolis, St. Paul and beyond.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ticket Bridge">
+<meta property="og:title" content="Ticket Bridge: safe ticket resale in Minnesota">
+<meta property="og:description" content="Buy and sell Minnesota tickets with the payment held until the ticket arrives by verified transfer. Join the waitlist.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ticket Bridge: safe ticket resale in Minnesota">
+<meta name="twitter:description" content="Payment held until your ticket arrives by verified transfer. Launching in Minnesota.">
+<meta name="theme-color" content="#160b2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' aria-hidden='true'><path d='M13 9H51a9 9 0 0 1 9 9v8a6 6 0 0 0 0 12v8a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9v-8a6 6 0 0 0 0-12v-8a9 9 0 0 1 9-9z' fill='%236d28d9'/><path d='M17.5 43v-3.5c0-9.6 6.6-17 14.5-17s14.5 7.4 14.5 17V43' fill='none' stroke='%23fff' stroke- stroke-linecap='round'/><path d='M12.5 44.5h39' stroke='%23ff3d8b' stroke-width='5.5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--brand:#6d28d9;--brand-d:#5b21b6;--deep:#160b2e;--ice:#f5f1ff;--accent:#ff3d8b;--ink:#17122b;--muted:#5f5a72;--line:#ebe7f3;--bg:#fff;--ok:#0e8a5f;--okbg:#e6f6ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:var(--brand)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:18.5px;font-weight:700;line-height:1.3}
+.lede{color:var(--muted);font-size:18px;max-width:600px;margin:14px 0 0}
+.label{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:0 24px;min-height:50px;font:700 16px/1 "Archivo",sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #c4a6ff;outline-offset:2px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-d)}
+.btn-soft{background:var(--ice);color:var(--brand)}
+.btn-soft:hover{background:#ebe2ff}
+.btn-ghost{background:#fff;color:var(--brand);border:1.5px solid #d9ccf7}
+.btn-ghost:hover{border-color:var(--brand)}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.nav nav{display:flex;align-items:center;gap:30px}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15.5px}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:15px;color:#fff}
+/* hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.glow{position:absolute;inset:-10% -10% 0;background:radial-gradient(50% 55% at 50% 0%,rgba(124,58,237,.55),transparent 72%),radial-gradient(30% 35% at 85% 30%,rgba(255,61,139,.16),transparent 70%)}
+.crowd{position:absolute;left:-4%;right:-4%;will-change:transform}
+.crowd svg{width:100%;height:100%}
+.c3{height:26%;bottom:12%;opacity:.7}.c2{height:30%;bottom:3%;opacity:.85}.c1{height:32%;bottom:-4%}
+.beam{position:absolute;top:-40px;width:200px;margin-left:-100px;height:118%;transform-origin:50% 0;background:linear-gradient(to bottom,rgba(190,150,255,.30),rgba(190,150,255,0) 74%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(6px);animation:sway 12s ease-in-out infinite alternate;will-change:transform;mix-blend-mode:screen}
+.beam.pink{background:linear-gradient(to bottom,rgba(255,110,170,.26),rgba(255,110,170,0) 72%)}
+.beam.white{background:linear-gradient(to bottom,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+@keyframes sway{from{transform:rotate(calc(var(--r) - 6deg))}to{transform:rotate(calc(var(--r) + 6deg))}}
+.haze{position:absolute;left:0;right:0;bottom:8%;height:50%;background:radial-gradient(60% 55% at 50% 80%,rgba(170,120,255,.28),transparent 72%)}
+.c3{filter:blur(2.5px)}.c2{filter:blur(1px)}
+.c1 svg{filter:drop-shadow(0 -3px 5px rgba(200,160,255,.35))}
+.grain{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");opacity:.12;mix-blend-mode:overlay}
+@media (max-width:600px){.beam{width:140px;margin-left:-70px}.c3{filter:blur(1.5px)}}
+@media (prefers-reduced-motion:reduce){.beam{animation:none}}
+.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(22,11,46,.35),rgba(22,11,46,0) 55%)}
+.hero-in{position:relative;z-index:2;text-align:center;padding:84px 24px 170px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d6c8ff;font-weight:600;font-size:15px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(34px,5vw,60px);font-weight:800;line-height:1.04;letter-spacing:-.03em;margin:16px auto 14px;max-width:900px}
+.hero h1 .hl{color:#ff8fbe}
+.hero p{color:#d8cff0;font-size:18.5px;max-width:560px;margin:0 auto 30px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 6px 6px 20px;max-width:680px;margin:0 auto;box-shadow:0 20px 50px rgba(10,4,25,.35);color:var(--ink)}
+.search input{flex:1;border:0;outline:0;background:transparent;font:17px "Archivo",sans-serif;color:var(--ink);min-height:50px;width:100%}
+.search input::-webkit-search-cancel-button{cursor:pointer}
+.search:focus-within{box-shadow:0 20px 50px rgba(10,4,25,.35),0 0 0 4px #c4a6ff}
+.search .btn{min-height:50px;padding:0 26px;width:auto;flex:none}
+/* listings */
+.listings{padding:44px 0 104px}
+.cats{display:flex;gap:10px;flex-wrap:wrap}
+.cat{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 18px;min-height:42px;font:600 15px "Archivo",sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.cat:hover{border-color:#cbbaf5}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sample-note{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14.5px;margin:18px 0 0}
+.sample-note svg{flex:none;color:var(--brand)}
+.sample-note p{margin:0}
+.row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:52px 0 18px}
+.row-head h2{font-size:clamp(23px,2.3vw,28px)}
+.arrows{display:flex;gap:8px}
+.arw{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.arw:hover{border-color:var(--brand);color:var(--brand)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.trend{flex:0 0 272px;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.trend .card-art{height:168px;border-radius:16px}
+.trend:hover .card-art{filter:brightness(1.06)}
+.rank{position:absolute;left:14px;bottom:8px;font-size:46px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.04em}
+.trend-body{padding:12px 2px 0;display:grid;gap:2px}
+.trend-body b{font-size:16.5px;line-height:1.3}
+.trend-body span{font-size:14px;color:var(--muted)}
+.trend-body .fr{color:var(--ink);font-weight:700;font-size:15px;margin-top:2px}
+.count{margin:0;color:var(--muted);font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.clear{border:0;background:none;color:var(--brand);font:700 14.5px "Archivo",sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
+.clear[hidden]{display:none}
+.more{text-align:center;margin-top:28px}
+.more .btn[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:#ddd2f5;box-shadow:0 14px 34px rgba(23,18,43,.08)}
+.card-art{position:relative;height:144px;display:grid;place-items:center;color:rgba(255,255,255,.9)}
+.g-Concerts{background:#6d28d9}
+.g-Pro{background:#17122b}
+.g-College{background:#0f766e}
+.g-Theater{background:#d6246e}
+.g-Comedy{background:#f5c518;color:#17122b}
+.g-Festivals{background:#15803d}
+.date{position:absolute;left:12px;top:12px;background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;text-align:center;line-height:1.05}
+.date small{display:block;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.date b{font-size:19px;font-weight:800}
+.samp{position:absolute;right:12px;top:12px;background:rgba(15,6,32,.45);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;letter-spacing:.02em}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card h3{font-size:17px}
+.venue,.when{font-size:14.5px;color:var(--muted);margin:0}
+.vt{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--okbg);color:var(--ok);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px;margin:10px 0 0}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 14px;flex-wrap:wrap}
+.price span{font-size:13.5px;color:var(--muted)}
+.price b{font-size:21px;font-weight:800;color:var(--ink)}
+.card .btn{min-height:44px;width:100%;margin-top:auto;font-size:15px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1.5px dashed var(--line);border-radius:16px;padding:40px 20px}
+.empty[hidden]{display:none}
+.empty span{color:var(--muted)}
+.empty .btn{margin-top:8px}
+/* bands */
+section{padding:112px 0}
+.center{text-align:center}.center .lede{margin-left:auto;margin-right:auto}
+.tint{background:var(--ice)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin:56px 0 0;counter-reset:n;list-style:none;padding:0;text-align:left}
+.steps li:before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--brand);font-weight:800;font-size:17px;box-shadow:0 0 0 1px #e3d9fb;margin-bottom:16px}
+.steps p{color:var(--muted);margin:6px 0 0;font-size:15.5px}
+.rule{margin:56px auto 0;max-width:820px;background:var(--ice);border-radius:16px;padding:20px 24px;display:flex;gap:14px;align-items:flex-start;text-align:left}
+.rule svg{color:var(--brand)}
+.rule strong{display:block;font-size:17px}
+.rule p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;margin-top:56px}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--ice);color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
+.feat p{color:var(--muted);margin:6px 0 0;font-size:15.5px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:56px}
+.side{border:1px solid var(--line);border-radius:20px;padding:34px;display:flex;flex-direction:column}
+.side h3{font-size:24px;font-weight:800;margin:6px 0 18px}
+.side ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px;flex:1}
+.side li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.side li svg{flex:none;margin-top:3px}
+.who{font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.side.b .who{color:var(--brand)}.side.s .who{color:#d6246e}
+.side .btn{align-self:flex-start}
+.faq{max-width:780px;margin:44px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:700;font-size:17.5px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:2.2px solid var(--muted);border-bottom:2.2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);margin-top:-2px}
+details p{margin:0 0 22px;color:var(--muted);font-size:16.5px}
+.safe-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.safe-intro{position:sticky;top:110px}
+.safe-list{list-style:none;margin:0;padding:0}
+.safe-list li{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.safe-list li:last-child{border-bottom:1px solid var(--line)}
+.safe-list .ic{margin:0;flex:none}
+.safe-list p{color:var(--muted);margin:4px 0 0;font-size:15.5px}
+footer .venues{display:block;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer .venues h2{font-size:15px;font-weight:700;color:#fff;letter-spacing:0;margin-bottom:12px}
+footer .venues ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
+@media (max-width:960px){.safe-grid{grid-template-columns:1fr;gap:36px}.safe-intro{position:static}}
+/* join */
+.join{background:var(--deep);color:#fff}
+.join-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.join .lede{color:#cfc4ea}
+.join .label{color:#ff9cc5}
+.perks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.perks li{display:flex;gap:12px;align-items:center;font-weight:600}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ok)}
+.perks .dot{background:rgba(255,255,255,.14)}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:32px}
+.f{margin:0 0 18px;border:0;padding:0}
+.f>label,.f legend{display:block;font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.f input[type=text],.f input[type=email]{width:100%;min-height:50px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;font:16px "Archivo",sans-serif;color:var(--ink);background:#fff}
+.f input[type=text]:focus,.f input[type=email]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(109,40,217,.12)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts label,.chk label{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;background:#fff}
+.opts input,.chk input{width:18px;height:18px;accent-color:var(--brand);flex:none;margin:0}
+.opts label:has(input:checked),.chk label:has(input:checked){border-color:var(--brand);background:var(--ice)}
+.bot{position:absolute;left:-9999px}
+form .btn{width:100%}
+.note{font-size:13.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+.msg{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:15.5px}
+.msg.ok{display:block;background:var(--okbg);color:#0b5e43}
+.msg.err{display:block;background:#ffe9f1;color:#a3144f}
+.msg.info{display:block;background:var(--ice);color:var(--brand-d)}
+.done{text-align:center;padding:20px 0}
+.done h3{font-size:26px;font-weight:800;margin:14px 0 6px}
+.done p{color:var(--muted);margin:0}
+.done .dot{width:64px;height:64px;margin:0 auto}
+footer{background:#0f0820;color:#a79fc0;padding:36px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+footer .brand{font-size:19px;color:#fff}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:960px){
+ .join-grid{grid-template-columns:1fr;gap:40px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sides{grid-template-columns:1fr}
+ .nav nav a:not(.btn){display:none}
+}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+ .wrap{padding:0 20px}
+ section{padding:76px 0}
+ .nav .wrap{height:62px}
+ .nav .btn{padding:0 16px;font-size:14px;min-height:40px}
+ .brand{font-size:19px}
+ .hero-in{text-align:left;padding:44px 20px 104px}
+ .hero h1{font-size:34px;margin:12px 0 22px}
+ .hero p{display:none}
+ .search{padding-left:14px}
+ .search .btn{padding:0 18px}
+ .search input{font-size:16px}
+ .c3{height:24%;bottom:14%}.c2{height:28%;bottom:4%}.c1{height:32%}
+ .listings{padding:28px 0 76px}
+ .cats{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+ .cats::-webkit-scrollbar{display:none}
+ .row-head{margin:40px 0 14px}
+ .row-head h2{font-size:23px}
+ .count{font-size:14px;white-space:nowrap}
+ .arrows{display:none}
+ .rail{margin:0 -20px;padding:2px 20px 12px;scroll-padding:0 20px;gap:14px}
+ .trend{flex-basis:76%}
+ .trend .card-art{height:140px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .card{flex-direction:row}
+ .card .card-art{width:100px;height:auto;flex:none}
+ .card .card-art>svg{width:32px;height:32px;margin-top:40px}
+ .card .date{left:50%;transform:translateX(-50%)}
+ .card .samp{right:auto;left:50%;top:auto;bottom:10px;transform:translateX(-50%);font-size:11px;padding:3px 8px}
+ .card-body{padding:14px}
+ .card h3{font-size:16.5px}
+ .price{margin:8px 0 10px}
+ .price b{font-size:20px}
+ .steps,.feats{grid-template-columns:1fr;gap:30px}
+ .rule{margin-top:40px}
+ .opts,.chk{grid-template-columns:1fr}
+ .side,form{padding:24px}
+}
+@media (max-width:380px){.hero h1{font-size:30px}.search{padding-left:12px;gap:8px}.search .btn{padding:0 15px}.search input{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Ticket Bridge", "description": "Safe ticket resale marketplace launching in Minnesota."}, {"@context": "https://schema.org", "@type": "Organization", "name": "Ticket Bridge", "areaServed": "Minnesota"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Ticket Bridge live yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. It's being built now. Join the waitlist and you'll be the first to know when buying and selling opens."}}, {"@type": "Question", "name": "How does the payment protection work?", "acceptedAnswer": {"@type": "Answer", "text": "When you buy, you pay Ticket Bridge, not the seller. We hold the money until the ticket is transferred to your account through a verified transfer site. Then the seller is paid."}}, {"@type": "Question", "name": "What counts as a verified transfer?", "acceptedAnswer": {"@type": "Answer", "text": "An official transfer through a ticketing platform such as Ticketmaster, AXS, SeatGeek or the venue's own app. Screenshots, PDFs and paper tickets aren't accepted."}}, {"@type": "Question", "name": "What if the seller never sends the ticket?", "acceptedAnswer": {"@type": "Answer", "text": "Then the seller doesn't get paid, and you get your money back."}}, {"@type": "Question", "name": "What events can I buy or sell?", "acceptedAnswer": {"@type": "Answer", "text": "Any event, from pro and college sports to concerts, theater, comedy and festivals, as long as the ticket can be sent by verified transfer. We're launching in Minnesota first."}}, {"@type": "Question", "name": "How much are the fees?", "acceptedAnswer": {"@type": "Answer", "text": "Lower than the big national resale sites. Exact fees will be shared before launch, and waitlist members hear first."}}, {"@type": "Question", "name": "Is it safe to buy resale tickets in Minnesota?", "acceptedAnswer": {"@type": "Answer", "text": "It is when the money is protected. On Ticket Bridge you never pay the seller directly, and every ticket arrives by verified transfer, so you get a real ticket or your money back."}}, {"@type": "Question", "name": "Which Minnesota venues will be covered?", "acceptedAnswer": {"@type": "Answer", "text": "Any venue whose tickets can be sent by verified transfer, including U.S. Bank Stadium, Target Center, Target Field, Xcel Energy Center, Allianz Field, the Orpheum and State Theatre, First Avenue, AMSOIL Arena and Mayo Civic Center."}}, {"@type": "Question", "name": "Will there be an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The website comes first, and a phone app is planned after that."}}, {"@type": "Question", "name": "Does joining the waitlist cost anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's free, and we'll only email you about the launch."}}]}]</script>
+</head>
+<body>
+<div style="background:#FF3D8B;color:#160B2E;font:600 14px/1.3 Archivo,system-ui,sans-serif;text-align:center;padding:8px 14px">Preview of the Ticket Bridge website. <a href="../" style="color:#160B2E;font-weight:800">Overview</a> · <a href="../demo/" style="color:#160B2E;font-weight:800">Guided demo</a></div>
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Ticket Bridge home">
+   <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 9H51a9 9 0 0 1 9 9v8a6 6 0 0 0 0 12v8a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9v-8a6 6 0 0 0 0-12v-8a9 9 0 0 1 9-9z" fill="#6d28d9"/><path d="M17.5 43v-3.5c0-9.6 6.6-17 14.5-17s14.5 7.4 14.5 17V43" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M12.5 44.5h39" stroke="#ff3d8b" stroke-width="5.5" stroke-linecap="round"/></svg>
+   <span data-name>Ticket Bridge</span>
+  </a>
+  <nav aria-label="Main"><a href="#tickets">Tickets</a><a href="#how">How it works</a><a href="#safe">Why it's safe</a><a href="#faq">FAQ</a><a class="btn btn-primary" href="#join">Join the waitlist</a></nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+<div class="scene" aria-hidden="true"><div class="glow"></div><i class="beam" style="left:14%;--r:-22deg;animation-duration:11s"></i><i class="beam pink" style="left:32%;--r:16deg;animation-duration:13s"></i><i class="beam" style="left:50%;--r:-7deg;animation-duration:12s"></i><i class="beam white" style="left:50%;--r:12deg;animation-duration:14s"></i><i class="beam pink" style="left:68%;--r:-16deg;animation-duration:12s"></i><i class="beam" style="left:86%;--r:22deg;animation-duration:11s"></i><div class="haze"></div>
+<div class="crowd c3"><svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#3a2470" d="M-34.0 160V136.7C-34.0 127.2 -28.3 123.3 -19.7 123.3C-11.0 123.3 -5.3 127.2 -5.3 136.7V160ZM-26.4 113.8a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM-28.9 160V119.4C-28.9 109.4 -22.9 105.4 -13.9 105.4C-5.0 105.4 1.0 109.4 1.0 119.4V160ZM-20.9 95.5a7.0 7.0 0 1 0 13.9 0a7.0 7.0 0 1 0 -13.9 0ZM1.2 160V133.8C1.2 125.6 6.1 122.4 13.4 122.4C20.7 122.4 25.6 125.6 25.6 133.8V160ZM7.7 114.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM3.3 160V121.2C3.3 111.5 9.1 107.7 17.7 107.7C26.4 107.7 32.2 111.5 32.2 121.2V160ZM11.0 98.1a6.7 6.7 0 1 0 13.5 0a6.7 6.7 0 1 0 -13.5 0ZM21.5 160V135.5C21.5 126.1 27.1 122.4 35.5 122.4C43.9 122.4 49.5 126.1 49.5 135.5V160ZM28.9 113.0a6.5 6.5 0 1 0 13.1 0a6.5 6.5 0 1 0 -13.1 0ZM25.4 160V141.6C25.4 133.2 30.5 129.8 38.0 129.8C45.6 129.8 50.6 133.2 50.6 141.6V160ZM32.2 121.4a5.9 5.9 0 1 0 11.7 0a5.9 5.9 0 1 0 -11.7 0ZM36.4 160V118.9C36.4 110.5 41.4 107.2 48.9 107.2C56.5 107.2 61.5 110.5 61.5 118.9V160ZM43.1 98.8a5.9 5.9 0 1 0 11.7 0a5.9 5.9 0 1 0 -11.7 0ZM43.2 160V120.2C43.2 110.4 49.0 106.5 57.8 106.5C66.6 106.5 72.4 110.4 72.4 120.2V160ZM51.0 96.8a6.8 6.8 0 1 0 13.7 0a6.8 6.8 0 1 0 -13.7 0ZM46.2 160V122.0C46.2 112.9 51.7 109.2 59.9 109.2C68.1 109.2 73.6 112.9 73.6 122.0V160ZM53.5 100.1a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM53.9 160V123.9C53.9 116.0 58.7 112.8 65.8 112.8C73.0 112.8 77.8 116.0 77.8 123.9V160ZM60.3 104.9a5.6 5.6 0 1 0 11.1 0a5.6 5.6 0 1 0 -11.1 0ZM53.8 160V130.3C53.8 121.3 59.2 117.7 67.3 117.7C75.3 117.7 80.7 121.3 80.7 130.3V160ZM61.0 108.7a6.3 6.3 0 1 0 12.6 0a6.3 6.3 0 1 0 -12.6 0ZM54.7 160V127.1C54.7 118.0 60.1 114.4 68.2 114.4C76.3 114.4 81.8 118.0 81.8 127.1V160ZM61.9 105.4a6.3 6.3 0 1 0 12.6 0a6.3 6.3 0 1 0 -12.6 0ZM55.0 160V136.5C55.0 126.6 60.9 122.7 69.8 122.7C78.7 122.7 84.6 126.6 84.6 136.5V160ZM62.9 112.9a6.9 6.9 0 1 0 13.8 0a6.9 6.9 0 1 0 -13.8 0ZM60.8 160V124.2C60.8 116.7 65.3 113.7 72.1 113.7C78.9 113.7 83.5 116.7 83.5 124.2V160ZM66.8 106.1a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0 -10.6 0ZM61.3 160V125.2C61.3 117.4 65.9 114.3 72.9 114.3C79.9 114.3 84.6 117.4 84.6 125.2V160ZM67.5 106.5a5.4 5.4 0 1 0 10.9 0a5.4 5.4 0 1 0 -10.9 0ZM67.5 160V132.5C67.5 124.4 72.3 121.1 79.7 121.1C87.0 121.1 91.9 124.4 91.9 132.5V160ZM74.0 113.0a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM69.0 160V119.5C69.0 110.0 74.8 106.1 83.4 106.1C92.0 106.1 97.7 110.0 97.7 119.5V160ZM76.7 96.6a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM75.3 160V131.5C75.3 123.6 80.1 120.4 87.2 120.4C94.3 120.4 99.1 123.6 99.1 131.5V160ZM81.7 112.5a5.6 5.6 0 1 0 11.1 0a5.6 5.6 0 1 0 -11.1 0ZM85.9 160V133.7C85.9 124.8 91.3 121.3 99.3 121.3C107.3 121.3 112.6 124.8 112.6 133.7V160ZM93.0 112.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM93.8 160V122.7C93.8 113.8 99.1 110.3 107.1 110.3C115.1 110.3 120.4 113.8 120.4 122.7V160ZM100.9 101.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM100.9 160V123.3C100.9 114.4 106.2 110.8 114.3 110.8C122.3 110.8 127.6 114.4 127.6 123.3V160ZM108.0 101.9a6.2 6.2 0 1 0 12.5 0a6.2 6.2 0 1 0 -12.5 0ZM117.3 160V127.2C117.3 118.6 122.4 115.2 130.2 115.2C137.9 115.2 143.1 118.6 143.1 127.2V160ZM124.1 106.6a6.0 6.0 0 1 0 12.1 0a6.0 6.0 0 1 0 -12.1 0ZM118.1 160V125.1C118.1 116.3 123.3 112.8 131.2 112.8C139.1 112.8 144.4 116.3 144.4 125.1V160ZM125.1 104.0a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM120.0 160V130.2C120.0 121.3 125.3 117.8 133.2 117.8C141.2 117.8 146.5 121.3 146.5 130.2V160ZM127.1 109.0a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM139.4 160V120.0C139.4 110.8 145.0 107.1 153.3 107.1C161.6 107.1 167.2 110.8 167.2 120.0V160ZM146.8 97.8a6.5 6.5 0 1 0 12.9 0a6.5 6.5 0 1 0 -12.9 0ZM142.1 160V129.2C142.1 121.0 147.0 117.8 154.3 117.8C161.7 117.8 166.6 121.0 166.6 129.2V160ZM148.6 109.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM140.3 160V137.3C140.3 127.7 146.1 123.8 154.7 123.8C163.4 123.8 169.1 127.7 169.1 137.3V160ZM148.0 114.2a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM147.6 160V118.2C147.6 108.8 153.3 105.0 161.8 105.0C170.3 105.0 176.0 108.8 176.0 118.2V160ZM155.2 95.6a6.6 6.6 0 1 0 13.2 0a6.6 6.6 0 1 0 -13.2 0ZM150.6 160V136.1C150.6 127.7 155.7 124.4 163.2 124.4C170.8 124.4 175.9 127.7 175.9 136.1V160ZM157.3 115.9a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM156.5 160V120.1C156.5 110.1 162.4 106.1 171.4 106.1C180.4 106.1 186.4 110.1 186.4 120.1V160ZM164.4 96.1a7.0 7.0 0 1 0 14.0 0a7.0 7.0 0 1 0 -14.0 0ZM181.9 160V134.4C181.9 126.7 186.5 123.6 193.5 123.6C200.5 123.6 205.1 126.7 205.1 134.4V160ZM188.1 115.8a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM186.7 160V140.2C186.7 131.4 192.0 127.9 199.9 127.9C207.8 127.9 213.0 131.4 213.0 140.2V160ZM193.7 119.1a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM189.1 160V117.4C189.1 107.9 194.7 104.2 203.3 104.2C211.8 104.2 217.5 107.9 217.5 117.4V160ZM196.6 94.7a6.6 6.6 0 1 0 13.3 0a6.6 6.6 0 1 0 -13.3 0ZM189.0 160V120.2C189.0 110.7 194.8 106.9 203.4 106.9C212.0 106.9 217.7 110.7 217.7 120.2V160ZM196.7 97.3a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM189.1 160V130.4C189.1 120.6 195.0 116.6 203.9 116.6C212.8 116.6 218.7 120.6 218.7 130.4V160ZM197.0 106.8a6.9 6.9 0 1 0 13.8 0a6.9 6.9 0 1 0 -13.8 0ZM191.8 160V129.8C191.8 121.0 197.0 117.5 204.9 117.5C212.8 117.5 218.1 121.0 218.1 129.8V160ZM198.8 108.7a6.2 6.2 0 1 0 12.3 0a6.2 6.2 0 1 0 -12.3 0ZM206.0 160V138.7C206.0 129.2 211.7 125.4 220.2 125.4C228.8 125.4 234.5 129.2 234.5 138.7V160ZM213.6 115.9a6.7 6.7 0 1 0 13.3 0a6.7 6.7 0 1 0 -13.3 0ZM217.2 160V122.6C217.2 114.9 221.8 111.8 228.7 111.8C235.6 111.8 240.2 114.9 240.2 122.6V160ZM223.3 104.2a5.4 5.4 0 1 0 10.7 0a5.4 5.4 0 1 0 -10.7 0ZM228.3 160V129.0C228.3 120.7 233.3 117.4 240.8 117.4C248.3 117.4 253.3 120.7 253.3 129.0V160ZM235.0 109.0a5.8 5.8 0 1 0 11.7 0a5.8 5.8 0 1 0 -11.7 0ZM235.2 160V139.5C235.2 131.3 240.1 128.0 247.5 128.0C254.8 128.0 259.7 131.3 259.7 139.5V160ZM241.8 119.9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM272.7 160V140.0C272.7 131.9 277.5 128.7 284.8 128.7C292.1 128.7 297.0 131.9 297.0 140.0V160ZM279.2 120.6a5.7 5.7 0 1 0 11.3 0a5.7 5.7 0 1 0 -11.3 0ZM276.9 160V132.1C276.9 124.1 281.8 120.9 289.0 120.9C296.2 120.9 301.0 124.1 301.0 132.1V160ZM283.4 112.8a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM298.1 160V123.3C298.1 115.1 303.0 111.8 310.4 111.8C317.8 111.8 322.7 115.1 322.7 123.3V160ZM304.7 103.6a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM311.9 160V142.9C311.9 135.3 316.5 132.3 323.3 132.3C330.1 132.3 334.7 135.3 334.7 142.9V160ZM318.0 124.7a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0 -10.6 0ZM310.4 160V127.7C310.4 117.8 316.4 113.8 325.3 113.8C334.3 113.8 340.3 117.8 340.3 127.7V160ZM318.4 103.9a7.0 7.0 0 1 0 13.9 0a7.0 7.0 0 1 0 -13.9 0ZM326.9 160V131.1C326.9 121.6 332.6 117.7 341.3 117.7C349.9 117.7 355.6 121.6 355.6 131.1V160ZM334.6 108.1a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM332.6 160V117.5C332.6 108.3 338.2 104.6 346.5 104.6C354.8 104.6 360.3 108.3 360.3 117.5V160ZM340.0 95.4a6.5 6.5 0 1 0 12.9 0a6.5 6.5 0 1 0 -12.9 0ZM341.1 160V138.7C341.1 130.5 346.0 127.3 353.3 127.3C360.7 127.3 365.5 130.5 365.5 138.7V160ZM347.6 119.2a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM357.0 160V132.2C357.0 124.4 361.8 121.2 368.9 121.2C376.0 121.2 380.7 124.4 380.7 132.2V160ZM363.3 113.3a5.5 5.5 0 1 0 11.1 0a5.5 5.5 0 1 0 -11.1 0ZM359.4 160V133.9C359.4 125.6 364.4 122.3 371.8 122.3C379.3 122.3 384.3 125.6 384.3 133.9V160ZM366.0 114.0a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM377.7 160V137.2C377.7 127.6 383.5 123.8 392.1 123.8C400.7 123.8 406.4 127.6 406.4 137.2V160ZM385.4 114.3a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM388.5 160V134.9C388.5 126.4 393.6 123.1 401.2 123.1C408.8 123.1 413.9 126.4 413.9 134.9V160ZM395.3 114.6a5.9 5.9 0 1 0 11.9 0a5.9 5.9 0 1 0 -11.9 0ZM394.6 160V120.2C394.6 112.5 399.2 109.4 406.1 109.4C413.1 109.4 417.7 112.5 417.7 120.2V160ZM400.8 101.7a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM396.8 160V121.5C396.8 113.6 401.5 110.5 408.6 110.5C415.7 110.5 420.5 113.6 420.5 121.5V160ZM403.1 102.6a5.5 5.5 0 1 0 11.0 0a5.5 5.5 0 1 0 -11.0 0ZM410.2 160V123.1C410.2 114.1 415.6 110.5 423.7 110.5C431.7 110.5 437.1 114.1 437.1 123.1V160ZM417.4 101.5a6.3 6.3 0 1 0 12.6 0a6.3 6.3 0 1 0 -12.6 0ZM423.4 160V135.0C423.4 126.2 428.7 122.7 436.6 122.7C444.4 122.7 449.7 126.2 449.7 135.0V160ZM430.4 114.0a6.1 6.1 0 1 0 12.2 0a6.1 6.1 0 1 0 -12.2 0ZM432.6 160V123.2C432.6 115.3 437.3 112.2 444.3 112.2C451.4 112.2 456.1 115.3 456.1 123.2V160ZM438.8 104.3a5.5 5.5 0 1 0 11.0 0a5.5 5.5 0 1 0 -11.0 0ZM431.8 160V131.4C431.8 122.6 437.0 119.1 444.9 119.1C452.8 119.1 458.1 122.6 458.1 131.4V160ZM438.8 110.3a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM446.1 160V119.9C446.1 111.1 451.4 107.6 459.3 107.6C467.2 107.6 472.4 111.1 472.4 119.9V160ZM453.1 98.9a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM469.9 160V122.0C469.9 113.1 475.3 109.5 483.3 109.5C491.3 109.5 496.7 113.1 496.7 122.0V160ZM477.0 100.6a6.2 6.2 0 1 0 12.5 0a6.2 6.2 0 1 0 -12.5 0ZM474.4 160V131.3C474.4 122.9 479.5 119.5 487.1 119.5C494.7 119.5 499.8 122.9 499.8 131.3V160ZM481.2 111.1a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM481.0 160V128.9C481.0 120.1 486.3 116.6 494.1 116.6C502.0 116.6 507.3 120.1 507.3 128.9V160ZM488.0 107.9a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM499.5 160V125.6C499.5 117.9 504.1 114.9 511.0 114.9C517.9 114.9 522.5 117.9 522.5 125.6V160ZM505.6 107.2a5.4 5.4 0 1 0 10.7 0a5.4 5.4 0 1 0 -10.7 0ZM503.7 160V138.7C503.7 129.1 509.5 125.2 518.1 125.2C526.8 125.2 532.6 129.1 532.6 138.7V160ZM511.4 115.6a6.7 6.7 0 1 0 13.5 0a6.7 6.7 0 1 0 -13.5 0ZM506.6 160V141.4C506.6 133.2 511.6 129.9 519.0 129.9C526.4 129.9 531.3 133.2 531.3 141.4V160ZM513.2 121.6a5.8 5.8 0 1 0 11.5 0a5.8 5.8 0 1 0 -11.5 0ZM509.2 160V128.4C509.2 120.4 514.0 117.2 521.2 117.2C528.4 117.2 533.2 120.4 533.2 128.4V160ZM515.6 109.2a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM511.6 160V137.7C511.6 127.8 517.6 123.8 526.5 123.8C535.4 123.8 541.4 127.8 541.4 137.7V160ZM519.5 113.9a7.0 7.0 0 1 0 13.9 0a7.0 7.0 0 1 0 -13.9 0ZM519.5 160V121.6C519.5 113.8 524.1 110.7 531.1 110.7C538.2 110.7 542.8 113.8 542.8 121.6V160ZM525.7 102.9a5.5 5.5 0 1 0 10.9 0a5.5 5.5 0 1 0 -10.9 0ZM536.1 160V129.3C536.1 119.4 542.0 115.4 551.0 115.4C559.9 115.4 565.9 119.4 565.9 129.3V160ZM544.0 105.5a6.9 6.9 0 1 0 13.9 0a6.9 6.9 0 1 0 -13.9 0ZM546.0 160V127.8C546.0 119.4 551.0 116.0 558.6 116.0C566.2 116.0 571.2 119.4 571.2 127.8V160ZM552.7 107.6a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM548.4 160V139.8C548.4 131.6 553.3 128.3 560.7 128.3C568.1 128.3 573.0 131.6 573.0 139.8V160ZM555.0 120.1a5.7 5.7 0 1 0 11.5 0a5.7 5.7 0 1 0 -11.5 0ZM554.7 160V139.1C554.7 130.8 559.7 127.5 567.1 127.5C574.5 127.5 579.5 130.8 579.5 139.1V160ZM561.3 119.3a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM558.5 160V142.5C558.5 134.5 563.3 131.3 570.5 131.3C577.7 131.3 582.5 134.5 582.5 142.5V160ZM564.9 123.4a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM582.4 160V141.1C582.4 132.9 587.3 129.7 594.6 129.7C602.0 129.7 606.8 132.9 606.8 141.1V160ZM588.9 121.5a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM586.5 160V120.0C586.5 111.8 591.4 108.5 598.8 108.5C606.2 108.5 611.1 111.8 611.1 120.0V160ZM593.1 100.3a5.7 5.7 0 1 0 11.5 0a5.7 5.7 0 1 0 -11.5 0ZM587.2 160V141.3C587.2 132.7 592.3 129.3 600.0 129.3C607.8 129.3 612.9 132.7 612.9 141.3V160ZM594.0 120.7a6.0 6.0 0 1 0 12.0 0a6.0 6.0 0 1 0 -12.0 0ZM595.5 160V121.1C595.5 112.6 600.6 109.2 608.3 109.2C615.9 109.2 621.0 112.6 621.0 121.1V160ZM602.3 100.7a6.0 6.0 0 1 0 11.9 0a6.0 6.0 0 1 0 -11.9 0ZM600.8 160V140.9C600.8 132.8 605.6 129.6 612.8 129.6C620.0 129.6 624.8 132.8 624.8 140.9V160ZM607.2 121.6a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM609.0 160V127.3C609.0 118.8 614.1 115.4 621.8 115.4C629.5 115.4 634.6 118.8 634.6 127.3V160ZM615.8 106.8a6.0 6.0 0 1 0 11.9 0a6.0 6.0 0 1 0 -11.9 0ZM632.6 160V124.9C632.6 116.7 637.5 113.5 644.8 113.5C652.1 113.5 657.0 116.7 657.0 124.9V160ZM639.1 105.3a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM637.9 160V136.4C637.9 127.8 643.0 124.4 650.7 124.4C658.4 124.4 663.5 127.8 663.5 136.4V160ZM644.8 115.9a6.0 6.0 0 1 0 11.9 0a6.0 6.0 0 1 0 -11.9 0ZM641.4 160V138.3C641.4 129.1 646.9 125.4 655.2 125.4C663.4 125.4 668.9 129.1 668.9 138.3V160ZM648.8 116.3a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM651.8 160V131.2C651.8 123.5 656.4 120.5 663.3 120.5C670.2 120.5 674.8 123.5 674.8 131.2V160ZM657.9 112.8a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM656.4 160V130.7C656.4 121.8 661.7 118.3 669.7 118.3C677.7 118.3 683.0 121.8 683.0 130.7V160ZM663.5 109.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM669.0 160V122.8C669.0 114.4 674.1 111.0 681.7 111.0C689.2 111.0 694.3 114.4 694.3 122.8V160ZM675.8 102.6a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM683.4 160V134.1C683.4 125.6 688.5 122.2 696.1 122.2C703.7 122.2 708.7 125.6 708.7 134.1V160ZM690.2 113.8a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM683.5 160V120.4C683.5 110.9 689.2 107.1 697.7 107.1C706.3 107.1 712.0 110.9 712.0 120.4V160ZM691.1 97.6a6.6 6.6 0 1 0 13.3 0a6.6 6.6 0 1 0 -13.3 0ZM691.9 160V132.8C691.9 125.0 696.6 121.9 703.7 121.9C710.7 121.9 715.4 125.0 715.4 132.8V160ZM698.2 114.1a5.5 5.5 0 1 0 10.9 0a5.5 5.5 0 1 0 -10.9 0ZM716.7 160V117.4C716.7 107.9 722.4 104.1 731.0 104.1C739.6 104.1 745.3 107.9 745.3 117.4V160ZM724.3 94.6a6.7 6.7 0 1 0 13.3 0a6.7 6.7 0 1 0 -13.3 0ZM731.4 160V120.9C731.4 113.2 736.0 110.2 742.9 110.2C749.8 110.2 754.5 113.2 754.5 120.9V160ZM737.5 102.5a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0ZM744.1 160V130.4C744.1 121.6 749.4 118.1 757.3 118.1C765.2 118.1 770.5 121.6 770.5 130.4V160ZM751.1 109.2a6.2 6.2 0 1 0 12.3 0a6.2 6.2 0 1 0 -12.3 0ZM758.7 160V119.1C758.7 109.4 764.5 105.6 773.1 105.6C781.8 105.6 787.5 109.4 787.5 119.1V160ZM766.4 96.0a6.7 6.7 0 1 0 13.5 0a6.7 6.7 0 1 0 -13.5 0ZM777.1 160V128.6C777.1 119.6 782.5 115.9 790.7 115.9C798.8 115.9 804.3 119.6 804.3 128.6V160ZM784.3 106.9a6.3 6.3 0 1 0 12.7 0a6.3 6.3 0 1 0 -12.7 0ZM781.9 160V130.6C781.9 123.1 786.4 120.1 793.2 120.1C799.9 120.1 804.4 123.1 804.4 130.6V160ZM787.9 112.6a5.3 5.3 0 1 0 10.5 0a5.3 5.3 0 1 0 -10.5 0ZM805.9 160V134.9C805.9 126.7 810.8 123.5 818.2 123.5C825.6 123.5 830.5 126.7 830.5 134.9V160ZM812.4 115.3a5.7 5.7 0 1 0 11.5 0a5.7 5.7 0 1 0 -11.5 0ZM815.9 160V130.0C815.9 121.9 820.8 118.7 828.1 118.7C835.4 118.7 840.2 121.9 840.2 130.0V160ZM822.4 110.6a5.7 5.7 0 1 0 11.3 0a5.7 5.7 0 1 0 -11.3 0ZM818.8 160V133.5C818.8 125.9 823.3 122.9 830.1 122.9C837.0 122.9 841.5 125.9 841.5 133.5V160ZM824.8 115.3a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0 -10.6 0ZM822.7 160V138.6C822.7 131.0 827.2 128.0 834.1 128.0C841.0 128.0 845.6 131.0 845.6 138.6V160ZM828.8 120.3a5.3 5.3 0 1 0 10.7 0a5.3 5.3 0 1 0 -10.7 0ZM824.6 160V139.3C824.6 130.2 830.0 126.5 838.2 126.5C846.5 126.5 851.9 130.2 851.9 139.3V160ZM831.9 117.4a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM828.8 160V123.7C828.8 115.7 833.6 112.5 840.8 112.5C848.0 112.5 852.8 115.7 852.8 123.7V160ZM835.2 104.5a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM833.5 160V136.8C833.5 128.0 838.7 124.5 846.6 124.5C854.5 124.5 859.8 128.0 859.8 136.8V160ZM840.5 115.8a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM839.5 160V122.7C839.5 114.4 844.5 111.1 851.9 111.1C859.4 111.1 864.3 114.4 864.3 122.7V160ZM846.1 102.9a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM846.1 160V119.8C846.1 110.8 851.5 107.2 859.7 107.2C867.8 107.2 873.2 110.8 873.2 119.8V160ZM853.3 98.2a6.3 6.3 0 1 0 12.6 0a6.3 6.3 0 1 0 -12.6 0ZM874.2 160V139.0C874.2 129.2 880.0 125.3 888.8 125.3C897.6 125.3 903.5 129.2 903.5 139.0V160ZM882.0 115.5a6.8 6.8 0 1 0 13.7 0a6.8 6.8 0 1 0 -13.7 0ZM879.3 160V139.0C879.3 129.2 885.2 125.2 894.0 125.2C902.9 125.2 908.7 129.2 908.7 139.0V160ZM887.2 115.4a6.9 6.9 0 1 0 13.7 0a6.9 6.9 0 1 0 -13.7 0ZM894.7 160V133.5C894.7 124.2 900.2 120.5 908.6 120.5C917.0 120.5 922.5 124.2 922.5 133.5V160ZM902.1 111.2a6.5 6.5 0 1 0 13.0 0a6.5 6.5 0 1 0 -13.0 0ZM904.7 160V140.1C904.7 130.8 910.3 127.0 918.7 127.0C927.2 127.0 932.8 130.8 932.8 140.1V160ZM912.2 117.6a6.6 6.6 0 1 0 13.1 0a6.6 6.6 0 1 0 -13.1 0ZM912.9 160V133.2C912.9 124.8 918.0 121.4 925.6 121.4C933.2 121.4 938.3 124.8 938.3 133.2V160ZM919.7 112.9a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM923.2 160V126.9C923.2 117.2 929.0 113.3 937.8 113.3C946.5 113.3 952.3 117.2 952.3 126.9V160ZM931.0 103.6a6.8 6.8 0 1 0 13.6 0a6.8 6.8 0 1 0 -13.6 0ZM930.7 160V123.7C930.7 115.3 935.8 111.9 943.4 111.9C951.0 111.9 956.1 115.3 956.1 123.7V160ZM937.5 103.4a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM950.0 160V134.2C950.0 125.6 955.2 122.1 962.9 122.1C970.7 122.1 975.9 125.6 975.9 134.2V160ZM956.9 113.5a6.0 6.0 0 1 0 12.1 0a6.0 6.0 0 1 0 -12.1 0ZM955.9 160V126.7C955.9 118.0 961.1 114.5 969.0 114.5C976.8 114.5 982.0 118.0 982.0 126.7V160ZM962.9 105.8a6.1 6.1 0 1 0 12.2 0a6.1 6.1 0 1 0 -12.2 0ZM957.4 160V124.7C957.4 116.5 962.3 113.3 969.6 113.3C976.9 113.3 981.8 116.5 981.8 124.7V160ZM963.9 105.1a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM968.3 160V135.8C968.3 127.4 973.3 124.1 980.8 124.1C988.3 124.1 993.3 127.4 993.3 135.8V160ZM974.9 115.7a5.8 5.8 0 1 0 11.7 0a5.8 5.8 0 1 0 -11.7 0ZM973.4 160V135.0C973.4 126.0 978.9 122.4 987.0 122.4C995.1 122.4 1000.6 126.0 1000.6 135.0V160ZM980.7 113.3a6.3 6.3 0 1 0 12.7 0a6.3 6.3 0 1 0 -12.7 0ZM989.5 160V135.8C989.5 127.5 994.5 124.2 1001.9 124.2C1009.4 124.2 1014.4 127.5 1014.4 135.8V160ZM996.1 115.9a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM994.2 160V130.9C994.2 121.0 1000.1 117.0 1009.0 117.0C1017.9 117.0 1023.9 121.0 1023.9 130.9V160ZM1002.1 107.2a6.9 6.9 0 1 0 13.8 0a6.9 6.9 0 1 0 -13.8 0ZM1000.7 160V137.4C1000.7 128.2 1006.2 124.5 1014.5 124.5C1022.8 124.5 1028.4 128.2 1028.4 137.4V160ZM1008.1 115.3a6.5 6.5 0 1 0 12.9 0a6.5 6.5 0 1 0 -12.9 0ZM1005.5 160V138.3C1005.5 129.8 1010.6 126.4 1018.2 126.4C1025.8 126.4 1030.9 129.8 1030.9 138.3V160ZM1012.3 117.9a5.9 5.9 0 1 0 11.9 0a5.9 5.9 0 1 0 -11.9 0ZM1047.9 160V141.4C1047.9 133.6 1052.6 130.5 1059.6 130.5C1066.6 130.5 1071.2 133.6 1071.2 141.4V160ZM1054.1 122.8a5.4 5.4 0 1 0 10.9 0a5.4 5.4 0 1 0 -10.9 0ZM1088.5 160V132.7C1088.5 124.6 1093.3 121.4 1100.6 121.4C1107.8 121.4 1112.6 124.6 1112.6 132.7V160ZM1095.0 113.4a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0ZM1096.7 160V135.9C1096.7 126.0 1102.6 122.0 1111.6 122.0C1120.5 122.0 1126.5 126.0 1126.5 135.9V160ZM1104.6 112.1a7.0 7.0 0 1 0 13.9 0a7.0 7.0 0 1 0 -13.9 0ZM1103.2 160V138.3C1103.2 129.1 1108.7 125.4 1117.0 125.4C1125.2 125.4 1130.7 129.1 1130.7 138.3V160ZM1110.6 116.3a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM1122.0 160V128.9C1122.0 120.6 1126.9 117.3 1134.4 117.3C1141.8 117.3 1146.7 120.6 1146.7 128.9V160ZM1128.6 109.1a5.8 5.8 0 1 0 11.5 0a5.8 5.8 0 1 0 -11.5 0ZM1143.2 160V132.9C1143.2 124.5 1148.2 121.2 1155.7 121.2C1163.2 121.2 1168.2 124.5 1168.2 132.9V160ZM1149.9 112.9a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM1147.7 160V136.2C1147.7 127.4 1153.0 123.9 1160.9 123.9C1168.7 123.9 1174.0 127.4 1174.0 136.2V160ZM1154.7 115.1a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM1174.2 160V117.4C1174.2 108.3 1179.6 104.6 1187.9 104.6C1196.1 104.6 1201.6 108.3 1201.6 117.4V160ZM1181.5 95.5a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM1178.0 160V134.8C1178.0 125.1 1183.8 121.3 1192.5 121.3C1201.3 121.3 1207.1 125.1 1207.1 134.8V160ZM1185.7 111.6a6.8 6.8 0 1 0 13.6 0a6.8 6.8 0 1 0 -13.6 0ZM1184.2 160V123.9C1184.2 115.8 1189.1 112.5 1196.4 112.5C1203.8 112.5 1208.7 115.8 1208.7 123.9V160ZM1190.7 104.4a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0ZM1192.1 160V128.8C1192.1 121.1 1196.8 118.0 1203.7 118.0C1210.7 118.0 1215.4 121.1 1215.4 128.8V160ZM1198.3 110.2a5.4 5.4 0 1 0 10.9 0a5.4 5.4 0 1 0 -10.9 0ZM1211.1 160V133.9C1211.1 125.8 1215.9 122.6 1223.2 122.6C1230.4 122.6 1235.2 125.8 1235.2 133.9V160ZM1217.5 114.6a5.6 5.6 0 1 0 11.3 0a5.6 5.6 0 1 0 -11.3 0ZM1222.1 160V121.0C1222.1 111.5 1227.8 107.6 1236.4 107.6C1245.0 107.6 1250.7 111.5 1250.7 121.0V160ZM1229.8 98.1a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM1237.2 160V140.1C1237.2 131.2 1242.6 127.6 1250.5 127.6C1258.5 127.6 1263.8 131.2 1263.8 140.1V160ZM1244.3 118.8a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM1246.0 160V135.6C1246.0 127.1 1251.1 123.7 1258.7 123.7C1266.3 123.7 1271.4 127.1 1271.4 135.6V160ZM1252.8 115.2a5.9 5.9 0 1 0 11.9 0a5.9 5.9 0 1 0 -11.9 0ZM1256.0 160V131.1C1256.0 122.0 1261.5 118.3 1269.7 118.3C1278.0 118.3 1283.5 122.0 1283.5 131.1V160ZM1263.3 109.1a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM1260.3 160V131.9C1260.3 122.8 1265.8 119.1 1274.0 119.1C1282.2 119.1 1287.7 122.8 1287.7 131.9V160ZM1267.6 110.0a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM1260.1 160V137.7C1260.1 128.2 1265.8 124.5 1274.3 124.5C1282.8 124.5 1288.4 128.2 1288.4 137.7V160ZM1267.7 115.0a6.6 6.6 0 1 0 13.2 0a6.6 6.6 0 1 0 -13.2 0ZM1262.6 160V130.1C1262.6 121.7 1267.6 118.3 1275.2 118.3C1282.8 118.3 1287.8 121.7 1287.8 130.1V160ZM1269.3 109.9a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM1261.6 160V121.9C1261.6 112.5 1267.3 108.7 1275.7 108.7C1284.2 108.7 1289.8 112.5 1289.8 121.9V160ZM1269.1 99.3a6.6 6.6 0 1 0 13.1 0a6.6 6.6 0 1 0 -13.1 0ZM1275.0 160V122.3C1275.0 114.1 1280.0 110.8 1287.4 110.8C1294.8 110.8 1299.8 114.1 1299.8 122.3V160ZM1281.6 102.5a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM1274.0 160V125.0C1274.0 115.3 1279.9 111.4 1288.6 111.4C1297.4 111.4 1303.2 115.3 1303.2 125.0V160ZM1281.8 101.7a6.8 6.8 0 1 0 13.6 0a6.8 6.8 0 1 0 -13.6 0ZM1297.7 160V126.6C1297.7 117.5 1303.2 113.9 1311.3 113.9C1319.5 113.9 1324.9 117.5 1324.9 126.6V160ZM1305.0 104.8a6.3 6.3 0 1 0 12.7 0a6.3 6.3 0 1 0 -12.7 0ZM1365.4 160V139.2C1365.4 130.7 1370.5 127.4 1378.1 127.4C1385.7 127.4 1390.8 130.7 1390.8 139.2V160ZM1372.2 118.9a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0 -11.8 0ZM1369.1 160V128.2C1369.1 119.2 1374.5 115.6 1382.6 115.6C1390.7 115.6 1396.1 119.2 1396.1 128.2V160ZM1376.3 106.6a6.3 6.3 0 1 0 12.6 0a6.3 6.3 0 1 0 -12.6 0ZM1378.2 160V132.3C1378.2 124.1 1383.1 120.8 1390.6 120.8C1398.0 120.8 1403.0 124.1 1403.0 132.3V160ZM1384.8 112.5a5.8 5.8 0 1 0 11.6 0a5.8 5.8 0 1 0 -11.6 0ZM1384.6 160V126.2C1384.6 117.6 1389.7 114.2 1397.4 114.2C1405.2 114.2 1410.3 117.6 1410.3 126.2V160ZM1391.4 105.6a6.0 6.0 0 1 0 12.0 0a6.0 6.0 0 1 0 -12.0 0ZM1411.9 160V127.1C1411.9 118.5 1417.1 115.0 1424.9 115.0C1432.6 115.0 1437.8 118.5 1437.8 127.1V160ZM1418.8 106.4a6.0 6.0 0 1 0 12.1 0a6.0 6.0 0 1 0 -12.1 0ZM1416.3 160V121.1C1416.3 111.5 1422.0 107.7 1430.7 107.7C1439.3 107.7 1445.0 111.5 1445.0 121.1V160ZM1423.9 98.1a6.7 6.7 0 1 0 13.4 0a6.7 6.7 0 1 0 -13.4 0ZM1436.6 160V140.7C1436.6 132.0 1441.9 128.5 1449.8 128.5C1457.7 128.5 1462.9 132.0 1462.9 140.7V160ZM1443.6 119.7a6.1 6.1 0 1 0 12.3 0a6.1 6.1 0 1 0 -12.3 0ZM1438.2 160V125.6C1438.2 117.9 1442.9 114.8 1449.8 114.8C1456.7 114.8 1461.4 117.9 1461.4 125.6V160ZM1444.4 107.1a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0Z"/><path fill="none" stroke="#3a2470" stroke-width="4.5" stroke-linecap="round" d="M-10.1 129.1L-7.0 93.1M5.2 127.3L0.1 93.9M21.5 127.3L28.5 98.7M46.4 134.8L51.3 107.4M29.6 134.8L22.5 110.1M40.6 112.2L37.4 84.8M50.8 114.7L42.3 77.3M73.8 117.6L78.3 85.5M57.9 117.6L50.0 82.5M65.2 118.9L58.5 93.4M80.7 118.9L83.7 94.8M87.8 126.0L95.3 94.0M73.8 111.9L67.9 82.9M93.0 111.9L94.9 86.7M98.2 115.6L94.7 85.5M164.3 129.6L168.7 91.8M145.1 129.6L140.9 89.1M171.6 129.4L174.8 92.9M181.4 112.1L191.3 76.5M201.2 128.2L205.5 104.8M212.7 109.8L216.7 69.4M213.7 122.8L215.9 88.0M196.2 122.8L187.8 90.0M276.7 133.6L273.9 98.7M335.3 119.8L338.1 78.5M337.3 110.1L332.4 78.0M355.7 110.1L358.1 81.1M361.5 132.2L368.8 100.1M345.2 132.2L341.7 100.6M376.8 125.9L384.5 96.2M380.1 127.2L382.3 99.2M363.6 127.2L356.8 96.6M474.4 114.9L472.0 87.6M478.7 124.6L472.7 91.2M495.5 124.6L502.6 94.2M503.3 119.5L496.6 93.9M518.6 119.5L524.2 94.4M529.2 122.0L534.8 96.5M536.4 129.8L540.7 92.8M523.4 115.4L516.0 91.8M541.1 121.4L531.8 78.7M560.9 121.4L568.8 77.3M568.9 133.3L576.4 103.1M552.5 133.3L547.7 103.5M575.3 132.5L577.8 103.9M558.8 132.5L554.6 108.3M586.5 134.5L582.5 105.3M602.8 134.5L605.1 108.8M607.0 113.5L611.5 85.2M630.3 120.5L635.3 84.0M613.3 120.5L608.7 83.0M678.5 123.6L683.4 90.2M660.8 123.6L655.1 89.4M673.2 116.0L666.5 85.9M704.5 127.3L710.1 97.7M688.3 112.8L683.5 75.8M707.2 112.8L715.3 81.2M748.5 123.4L745.1 95.0M766.1 123.4L773.7 97.7M763.5 111.4L761.6 80.8M782.7 111.4L790.1 86.2M781.6 121.4L779.1 90.4M799.7 121.4L803.4 93.9M847.4 132.0L855.9 101.7M829.1 132.0L824.2 104.3M843.6 116.1L840.2 81.0M884.2 131.1L879.0 92.0M899.3 126.0L890.5 93.9M917.1 126.4L914.7 100.2M951.8 117.0L954.1 83.3M977.6 119.7L979.7 93.2M993.6 129.1L991.8 101.6M1018.9 123.0L1027.3 91.5M999.2 123.0L989.8 90.5M1023.7 130.1L1029.0 92.2M1009.7 131.5L1004.8 99.6M1121.5 128.0L1128.4 88.8M1142.6 122.3L1145.5 94.7M1126.1 122.3L1118.6 96.2M1197.0 110.1L1205.3 79.8M1182.8 127.1L1173.7 93.0M1215.1 127.5L1207.1 102.9M1246.0 113.4L1249.3 80.6M1259.4 133.0L1265.9 104.4M1278.9 123.8L1283.7 96.1M1264.9 124.6L1259.9 95.2M1283.1 124.6L1289.2 94.9M1264.8 130.1L1258.1 89.8M1283.6 123.4L1286.4 96.0M1295.7 115.7L1299.4 84.0M1279.2 115.7L1272.8 86.3M1320.4 119.3L1323.5 89.4M1369.7 132.4L1367.7 100.4M1386.6 132.4L1394.0 98.0M1406.0 119.3L1408.9 93.6M1421.1 113.4L1418.2 78.9"/></svg></div>
+<div class="crowd c2"><svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#26154b" d="M-41.3 220V183.4C-41.3 167.4 -31.7 161.0 -17.3 161.0C-3.0 161.0 6.6 167.4 6.6 183.4V220ZM-28.5 145.0a11.2 11.2 0 1 0 22.4 0a11.2 11.2 0 1 0 -22.4 0ZM-38.3 220V190.3C-38.3 175.5 -29.5 169.6 -16.1 169.6C-2.8 169.6 6.1 175.5 6.1 190.3V220ZM-26.5 154.8a10.4 10.4 0 1 0 20.7 0a10.4 10.4 0 1 0 -20.7 0ZM-35.8 220V186.7C-35.8 170.0 -25.7 163.2 -10.6 163.2C4.5 163.2 14.6 170.0 14.6 186.7V220ZM-22.3 146.5a11.7 11.7 0 1 0 23.5 0a11.7 11.7 0 1 0 -23.5 0ZM-23.0 220V186.2C-23.0 172.8 -15.0 167.5 -3.0 167.5C9.0 167.5 17.0 172.8 17.0 186.2V220ZM-12.3 154.1a9.3 9.3 0 1 0 18.7 0a9.3 9.3 0 1 0 -18.7 0ZM-22.4 220V188.2C-22.4 174.4 -14.1 168.9 -1.7 168.9C10.7 168.9 18.9 174.4 18.9 188.2V220ZM-11.4 155.1a9.6 9.6 0 1 0 19.3 0a9.6 9.6 0 1 0 -19.3 0ZM-8.8 220V176.9C-8.8 162.4 -0.1 156.6 13.0 156.6C26.1 156.6 34.8 162.4 34.8 176.9V220ZM2.8 142.1a10.2 10.2 0 1 0 20.3 0a10.2 10.2 0 1 0 -20.3 0ZM4.6 220V173.8C4.6 156.9 14.8 150.1 30.0 150.1C45.2 150.1 55.4 156.9 55.4 173.8V220ZM18.2 133.2a11.8 11.8 0 1 0 23.7 0a11.8 11.8 0 1 0 -23.7 0ZM22.8 220V183.5C22.8 168.6 31.7 162.6 45.1 162.6C58.5 162.6 67.5 168.6 67.5 183.5V220ZM34.7 147.7a10.4 10.4 0 1 0 20.8 0a10.4 10.4 0 1 0 -20.8 0ZM31.5 220V177.3C31.5 164.0 39.5 158.7 51.5 158.7C63.5 158.7 71.4 164.0 71.4 177.3V220ZM42.2 145.4a9.3 9.3 0 1 0 18.6 0a9.3 9.3 0 1 0 -18.6 0ZM28.1 220V193.2C28.1 177.4 37.5 171.1 51.8 171.1C66.0 171.1 75.5 177.4 75.5 193.2V220ZM40.7 155.3a11.1 11.1 0 1 0 22.1 0a11.1 11.1 0 1 0 -22.1 0ZM44.7 220V177.8C44.7 163.3 53.4 157.5 66.4 157.5C79.4 157.5 88.1 163.3 88.1 177.8V220ZM56.3 143.1a10.1 10.1 0 1 0 20.2 0a10.1 10.1 0 1 0 -20.2 0ZM96.9 220V191.4C96.9 174.8 106.9 168.2 121.8 168.2C136.7 168.2 146.6 174.8 146.6 191.4V220ZM110.2 151.6a11.6 11.6 0 1 0 23.2 0a11.6 11.6 0 1 0 -23.2 0ZM112.4 220V171.9C112.4 155.2 122.4 148.6 137.4 148.6C152.4 148.6 162.4 155.2 162.4 171.9V220ZM125.8 131.9a11.7 11.7 0 1 0 23.3 0a11.7 11.7 0 1 0 -23.3 0ZM151.4 220V191.7C151.4 175.6 161.0 169.2 175.4 169.2C189.8 169.2 199.4 175.6 199.4 191.7V220ZM164.2 153.2a11.2 11.2 0 1 0 22.4 0a11.2 11.2 0 1 0 -22.4 0ZM156.1 220V183.8C156.1 168.2 165.5 162.0 179.4 162.0C193.4 162.0 202.7 168.2 202.7 183.8V220ZM168.6 146.5a10.9 10.9 0 1 0 21.7 0a10.9 10.9 0 1 0 -21.7 0ZM165.5 220V191.5C165.5 174.8 175.5 168.1 190.6 168.1C205.6 168.1 215.6 174.8 215.6 191.5V220ZM178.9 151.4a11.7 11.7 0 1 0 23.4 0a11.7 11.7 0 1 0 -23.4 0ZM176.0 220V175.8C176.0 159.1 186.0 152.5 201.0 152.5C216.0 152.5 225.9 159.1 225.9 175.8V220ZM189.3 135.8a11.6 11.6 0 1 0 23.3 0a11.6 11.6 0 1 0 -23.3 0ZM178.7 220V188.8C178.7 173.9 187.6 167.9 201.1 167.9C214.5 167.9 223.4 173.9 223.4 188.8V220ZM190.6 153.0a10.4 10.4 0 1 0 20.9 0a10.4 10.4 0 1 0 -20.9 0ZM214.2 220V192.7C214.2 176.5 223.9 170.1 238.5 170.1C253.0 170.1 262.7 176.5 262.7 192.7V220ZM227.2 153.9a11.3 11.3 0 1 0 22.6 0a11.3 11.3 0 1 0 -22.6 0ZM221.5 220V186.9C221.5 173.5 229.5 168.2 241.6 168.2C253.7 168.2 261.7 173.5 261.7 186.9V220ZM232.2 154.8a9.4 9.4 0 1 0 18.8 0a9.4 9.4 0 1 0 -18.8 0ZM254.1 220V179.7C254.1 165.5 262.5 159.9 275.3 159.9C288.0 159.9 296.5 165.5 296.5 179.7V220ZM265.4 145.7a9.9 9.9 0 1 0 19.8 0a9.9 9.9 0 1 0 -19.8 0ZM257.7 220V187.4C257.7 171.1 267.5 164.6 282.2 164.6C296.9 164.6 306.7 171.1 306.7 187.4V220ZM270.8 148.2a11.4 11.4 0 1 0 22.9 0a11.4 11.4 0 1 0 -22.9 0ZM290.7 220V191.5C290.7 177.4 299.2 171.7 311.9 171.7C324.6 171.7 333.1 177.4 333.1 191.5V220ZM302.0 157.6a9.9 9.9 0 1 0 19.8 0a9.9 9.9 0 1 0 -19.8 0ZM293.9 220V192.6C293.9 177.6 302.9 171.6 316.3 171.6C329.8 171.6 338.8 177.6 338.8 192.6V220ZM305.8 156.6a10.5 10.5 0 1 0 21.0 0a10.5 10.5 0 1 0 -21.0 0ZM311.8 220V180.0C311.8 166.7 319.8 161.4 331.7 161.4C343.7 161.4 351.7 166.7 351.7 180.0V220ZM322.4 148.0a9.3 9.3 0 1 0 18.7 0a9.3 9.3 0 1 0 -18.7 0ZM316.3 220V179.6C316.3 163.4 326.0 157.0 340.5 157.0C355.0 157.0 364.7 163.4 364.7 179.6V220ZM329.2 140.8a11.3 11.3 0 1 0 22.6 0a11.3 11.3 0 1 0 -22.6 0ZM324.4 220V186.0C324.4 170.4 333.8 164.2 347.8 164.2C361.8 164.2 371.2 170.4 371.2 186.0V220ZM336.9 148.6a10.9 10.9 0 1 0 21.8 0a10.9 10.9 0 1 0 -21.8 0ZM334.5 220V186.4C334.5 172.4 342.9 166.8 355.4 166.8C367.9 166.8 376.3 172.4 376.3 186.4V220ZM345.7 152.9a9.8 9.8 0 1 0 19.5 0a9.8 9.8 0 1 0 -19.5 0ZM347.0 220V177.0C347.0 161.0 356.7 154.6 371.1 154.6C385.5 154.6 395.1 161.0 395.1 177.0V220ZM359.9 138.6a11.2 11.2 0 1 0 22.4 0a11.2 11.2 0 1 0 -22.4 0ZM350.2 220V188.7C350.2 174.3 358.9 168.5 371.8 168.5C384.8 168.5 393.4 174.3 393.4 188.7V220ZM361.8 154.1a10.1 10.1 0 1 0 20.2 0a10.1 10.1 0 1 0 -20.2 0ZM400.3 220V180.7C400.3 164.6 409.9 158.2 424.4 158.2C438.9 158.2 448.5 164.6 448.5 180.7V220ZM413.1 142.1a11.3 11.3 0 1 0 22.5 0a11.3 11.3 0 1 0 -22.5 0ZM414.7 220V178.4C414.7 163.0 424.0 156.8 437.9 156.8C451.8 156.8 461.1 163.0 461.1 178.4V220ZM427.1 141.3a10.8 10.8 0 1 0 21.7 0a10.8 10.8 0 1 0 -21.7 0ZM418.9 220V180.5C418.9 164.6 428.4 158.2 442.7 158.2C457.0 158.2 466.6 164.6 466.6 180.5V220ZM431.6 142.3a11.1 11.1 0 1 0 22.2 0a11.1 11.1 0 1 0 -22.2 0ZM478.4 220V176.1C478.4 162.7 486.4 157.3 498.5 157.3C510.6 157.3 518.6 162.7 518.6 176.1V220ZM489.1 143.9a9.4 9.4 0 1 0 18.8 0a9.4 9.4 0 1 0 -18.8 0ZM480.4 220V186.5C480.4 169.9 490.4 163.2 505.3 163.2C520.3 163.2 530.3 169.9 530.3 186.5V220ZM493.7 146.6a11.7 11.7 0 1 0 23.3 0a11.7 11.7 0 1 0 -23.3 0ZM486.3 220V194.9C486.3 180.1 495.2 174.1 508.6 174.1C522.0 174.1 530.9 180.1 530.9 194.9V220ZM498.2 159.3a10.4 10.4 0 1 0 20.8 0a10.4 10.4 0 1 0 -20.8 0ZM491.1 220V190.5C491.1 175.7 499.9 169.8 513.2 169.8C526.4 169.8 535.3 175.7 535.3 190.5V220ZM502.8 155.1a10.3 10.3 0 1 0 20.6 0a10.3 10.3 0 1 0 -20.6 0ZM542.2 220V195.7C542.2 181.5 550.7 175.8 563.5 175.8C576.3 175.8 584.8 181.5 584.8 195.7V220ZM553.6 161.6a9.9 9.9 0 1 0 19.9 0a9.9 9.9 0 1 0 -19.9 0ZM551.9 220V180.3C551.9 164.9 561.1 158.8 574.9 158.8C588.7 158.8 597.9 164.9 597.9 180.3V220ZM564.1 143.4a10.7 10.7 0 1 0 21.5 0a10.7 10.7 0 1 0 -21.5 0ZM557.4 220V179.7C557.4 164.0 566.8 157.8 580.9 157.8C595.0 157.8 604.4 164.0 604.4 179.7V220ZM569.9 142.1a11.0 11.0 0 1 0 21.9 0a11.0 11.0 0 1 0 -21.9 0ZM596.4 220V181.4C596.4 165.8 605.7 159.6 619.7 159.6C633.7 159.6 643.1 165.8 643.1 181.4V220ZM608.8 144.0a10.9 10.9 0 1 0 21.8 0a10.9 10.9 0 1 0 -21.8 0ZM614.5 220V188.0C614.5 174.6 622.5 169.3 634.6 169.3C646.6 169.3 654.7 174.6 654.7 188.0V220ZM625.2 155.9a9.4 9.4 0 1 0 18.7 0a9.4 9.4 0 1 0 -18.7 0ZM613.0 220V180.0C613.0 164.1 622.5 157.8 636.8 157.8C651.0 157.8 660.5 164.1 660.5 180.0V220ZM625.7 141.9a11.1 11.1 0 1 0 22.2 0a11.1 11.1 0 1 0 -22.2 0ZM659.4 220V174.9C659.4 159.2 668.8 153.0 682.9 153.0C696.9 153.0 706.3 159.2 706.3 174.9V220ZM671.9 137.3a11.0 11.0 0 1 0 21.9 0a11.0 11.0 0 1 0 -21.9 0ZM708.8 220V195.7C708.8 181.4 717.4 175.7 730.3 175.7C743.2 175.7 751.8 181.4 751.8 195.7V220ZM720.3 161.4a10.0 10.0 0 1 0 20.0 0a10.0 10.0 0 1 0 -20.0 0ZM713.8 220V190.4C713.8 173.7 723.8 167.1 738.8 167.1C753.7 167.1 763.7 173.7 763.7 190.4V220ZM727.1 150.5a11.6 11.6 0 1 0 23.3 0a11.6 11.6 0 1 0 -23.3 0ZM746.6 220V184.6C746.6 171.2 754.6 165.8 766.7 165.8C778.7 165.8 786.8 171.2 786.8 184.6V220ZM757.3 152.4a9.4 9.4 0 1 0 18.8 0a9.4 9.4 0 1 0 -18.8 0ZM771.6 220V182.5C771.6 166.6 781.1 160.3 795.4 160.3C809.6 160.3 819.2 166.6 819.2 182.5V220ZM784.3 144.4a11.1 11.1 0 1 0 22.2 0a11.1 11.1 0 1 0 -22.2 0ZM787.8 220V181.7C787.8 165.4 797.6 158.8 812.3 158.8C826.9 158.8 836.7 165.4 836.7 181.7V220ZM800.8 142.5a11.4 11.4 0 1 0 22.8 0a11.4 11.4 0 1 0 -22.8 0ZM814.3 220V175.5C814.3 162.0 822.4 156.6 834.5 156.6C846.6 156.6 854.7 162.0 854.7 175.5V220ZM825.1 143.1a9.4 9.4 0 1 0 18.9 0a9.4 9.4 0 1 0 -18.9 0ZM820.2 220V181.3C820.2 165.6 829.6 159.3 843.7 159.3C857.8 159.3 867.3 165.6 867.3 181.3V220ZM832.7 143.6a11.0 11.0 0 1 0 22.0 0a11.0 11.0 0 1 0 -22.0 0ZM826.3 220V193.8C826.3 179.9 834.6 174.4 847.1 174.4C859.6 174.4 867.9 179.9 867.9 193.8V220ZM837.4 160.5a9.7 9.7 0 1 0 19.4 0a9.7 9.7 0 1 0 -19.4 0ZM827.5 220V179.3C827.5 163.1 837.2 156.6 851.9 156.6C866.5 156.6 876.2 163.1 876.2 179.3V220ZM840.5 140.3a11.4 11.4 0 1 0 22.7 0a11.4 11.4 0 1 0 -22.7 0ZM855.7 220V184.3C855.7 168.1 865.4 161.6 880.0 161.6C894.5 161.6 904.2 168.1 904.2 184.3V220ZM868.6 145.4a11.3 11.3 0 1 0 22.7 0a11.3 11.3 0 1 0 -22.7 0ZM867.7 220V179.3C867.7 163.2 877.3 156.8 891.8 156.8C906.2 156.8 915.8 163.2 915.8 179.3V220ZM880.5 140.8a11.2 11.2 0 1 0 22.5 0a11.2 11.2 0 1 0 -22.5 0ZM881.1 220V177.9C881.1 163.1 890.0 157.1 903.4 157.1C916.8 157.1 925.7 163.1 925.7 177.9V220ZM893.0 142.2a10.4 10.4 0 1 0 20.8 0a10.4 10.4 0 1 0 -20.8 0ZM887.7 220V175.7C887.7 159.5 897.5 153.0 912.1 153.0C926.7 153.0 936.4 159.5 936.4 175.7V220ZM900.7 136.8a11.4 11.4 0 1 0 22.7 0a11.4 11.4 0 1 0 -22.7 0ZM903.2 220V187.6C903.2 173.4 911.8 167.7 924.6 167.7C937.3 167.7 945.9 173.4 945.9 187.6V220ZM914.6 153.5a9.9 9.9 0 1 0 19.9 0a9.9 9.9 0 1 0 -19.9 0ZM906.5 220V197.5C906.5 184.4 914.3 179.2 926.1 179.2C937.8 179.2 945.7 184.4 945.7 197.5V220ZM916.9 166.1a9.1 9.1 0 1 0 18.3 0a9.1 9.1 0 1 0 -18.3 0ZM906.1 220V188.6C906.1 173.0 915.5 166.8 929.5 166.8C943.6 166.8 953.0 173.0 953.0 188.6V220ZM918.6 151.1a10.9 10.9 0 1 0 21.9 0a10.9 10.9 0 1 0 -21.9 0ZM913.8 220V187.8C913.8 173.9 922.1 168.4 934.5 168.4C947.0 168.4 955.3 173.9 955.3 187.8V220ZM924.8 154.6a9.7 9.7 0 1 0 19.4 0a9.7 9.7 0 1 0 -19.4 0ZM912.3 220V179.3C912.3 163.8 921.6 157.6 935.5 157.6C949.4 157.6 958.7 163.8 958.7 179.3V220ZM924.7 142.2a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM926.6 220V177.5C926.6 164.1 934.6 158.8 946.6 158.8C958.6 158.8 966.6 164.1 966.6 177.5V220ZM937.2 145.4a9.4 9.4 0 1 0 18.7 0a9.4 9.4 0 1 0 -18.7 0ZM939.0 220V187.7C939.0 172.2 948.3 165.9 962.3 165.9C976.3 165.9 985.6 172.2 985.6 187.7V220ZM951.4 150.4a10.9 10.9 0 1 0 21.8 0a10.9 10.9 0 1 0 -21.8 0ZM1016.0 220V188.9C1016.0 173.7 1025.1 167.6 1038.8 167.6C1052.5 167.6 1061.6 173.7 1061.6 188.9V220ZM1028.1 152.3a10.7 10.7 0 1 0 21.3 0a10.7 10.7 0 1 0 -21.3 0ZM1041.9 220V188.5C1041.9 172.7 1051.4 166.3 1065.6 166.3C1079.8 166.3 1089.3 172.7 1089.3 188.5V220ZM1054.6 150.5a11.1 11.1 0 1 0 22.1 0a11.1 11.1 0 1 0 -22.1 0ZM1059.2 220V185.9C1059.2 171.7 1067.8 166.0 1080.5 166.0C1093.3 166.0 1101.8 171.7 1101.8 185.9V220ZM1070.6 151.8a9.9 9.9 0 1 0 19.9 0a9.9 9.9 0 1 0 -19.9 0ZM1086.2 220V174.4C1086.2 157.4 1096.4 150.6 1111.7 150.6C1127.0 150.6 1137.2 157.4 1137.2 174.4V220ZM1099.8 133.6a11.9 11.9 0 1 0 23.8 0a11.9 11.9 0 1 0 -23.8 0ZM1109.5 220V186.8C1109.5 171.3 1118.8 165.1 1132.7 165.1C1146.7 165.1 1156.0 171.3 1156.0 186.8V220ZM1121.9 149.6a10.9 10.9 0 1 0 21.7 0a10.9 10.9 0 1 0 -21.7 0ZM1115.9 220V185.3C1115.9 170.8 1124.6 165.1 1137.6 165.1C1150.6 165.1 1159.3 170.8 1159.3 185.3V220ZM1127.5 150.6a10.1 10.1 0 1 0 20.3 0a10.1 10.1 0 1 0 -20.3 0ZM1114.7 220V188.8C1114.7 172.8 1124.3 166.3 1138.8 166.3C1153.3 166.3 1162.9 172.8 1162.9 188.8V220ZM1127.5 150.3a11.3 11.3 0 1 0 22.5 0a11.3 11.3 0 1 0 -22.5 0ZM1138.1 220V187.7C1138.1 172.7 1147.1 166.7 1160.6 166.7C1174.0 166.7 1183.0 172.7 1183.0 187.7V220ZM1150.1 151.8a10.5 10.5 0 1 0 21.0 0a10.5 10.5 0 1 0 -21.0 0ZM1159.1 220V185.3C1159.1 168.8 1169.0 162.2 1183.8 162.2C1198.6 162.2 1208.5 168.8 1208.5 185.3V220ZM1172.3 145.7a11.5 11.5 0 1 0 23.1 0a11.5 11.5 0 1 0 -23.1 0ZM1169.1 220V192.5C1169.1 176.4 1178.8 169.9 1193.3 169.9C1207.9 169.9 1217.5 176.4 1217.5 192.5V220ZM1182.0 153.8a11.3 11.3 0 1 0 22.6 0a11.3 11.3 0 1 0 -22.6 0ZM1204.9 220V180.8C1204.9 164.3 1214.9 157.7 1229.8 157.7C1244.6 157.7 1254.6 164.3 1254.6 180.8V220ZM1218.2 141.1a11.6 11.6 0 1 0 23.2 0a11.6 11.6 0 1 0 -23.2 0ZM1245.4 220V192.2C1245.4 176.1 1255.0 169.7 1269.5 169.7C1284.0 169.7 1293.6 176.1 1293.6 192.2V220ZM1258.3 153.6a11.2 11.2 0 1 0 22.5 0a11.2 11.2 0 1 0 -22.5 0ZM1273.5 220V186.5C1273.5 171.3 1282.6 165.2 1296.2 165.2C1309.9 165.2 1319.0 171.3 1319.0 186.5V220ZM1285.6 150.1a10.6 10.6 0 1 0 21.2 0a10.6 10.6 0 1 0 -21.2 0ZM1285.3 220V193.2C1285.3 179.8 1293.3 174.5 1305.4 174.5C1317.5 174.5 1325.5 179.8 1325.5 193.2V220ZM1296.0 161.1a9.4 9.4 0 1 0 18.8 0a9.4 9.4 0 1 0 -18.8 0ZM1293.0 220V181.0C1293.0 164.9 1302.7 158.4 1317.2 158.4C1331.7 158.4 1341.4 164.9 1341.4 181.0V220ZM1305.9 142.3a11.3 11.3 0 1 0 22.6 0a11.3 11.3 0 1 0 -22.6 0ZM1343.2 220V174.5C1343.2 159.1 1352.4 153.0 1366.2 153.0C1379.9 153.0 1389.1 159.1 1389.1 174.5V220ZM1355.4 137.7a10.7 10.7 0 1 0 21.4 0a10.7 10.7 0 1 0 -21.4 0ZM1345.1 220V194.1C1345.1 179.4 1353.8 173.6 1367.0 173.6C1380.1 173.6 1388.9 179.4 1388.9 194.1V220ZM1356.8 159.0a10.2 10.2 0 1 0 20.5 0a10.2 10.2 0 1 0 -20.5 0ZM1349.5 220V172.6C1349.5 157.3 1358.7 151.1 1372.6 151.1C1386.4 151.1 1395.6 157.3 1395.6 172.6V220ZM1361.8 135.7a10.8 10.8 0 1 0 21.5 0a10.8 10.8 0 1 0 -21.5 0ZM1416.0 220V180.0C1416.0 166.4 1424.1 160.9 1436.4 160.9C1448.7 160.9 1456.8 166.4 1456.8 180.0V220ZM1426.9 147.3a9.5 9.5 0 1 0 19.1 0a9.5 9.5 0 1 0 -19.1 0ZM1425.9 220V186.9C1425.9 173.6 1433.9 168.3 1445.9 168.3C1457.9 168.3 1465.9 173.6 1465.9 186.9V220ZM1436.6 155.0a9.3 9.3 0 1 0 18.7 0a9.3 9.3 0 1 0 -18.7 0ZM1426.3 220V184.9C1426.3 169.4 1435.6 163.2 1449.6 163.2C1463.5 163.2 1472.8 169.4 1472.8 184.9V220ZM1438.7 147.7a10.9 10.9 0 1 0 21.7 0a10.9 10.9 0 1 0 -21.7 0Z"/><path fill="none" stroke="#26154b" stroke-width="7.8" stroke-linecap="round" d="M-30.9 178.4L-41.5 131.5M6.2 173.3L18.7 101.5M-27.4 173.3L-43.2 109.7M-16.3 175.5L-28.0 131.7M30.2 171.6L22.0 111.8M60.0 171.6L65.5 115.1M38.2 166.7L34.3 115.2M36.0 180.6L24.0 116.8M120.8 158.6L114.7 107.8M163.9 171.3L157.1 117.4M228.2 176.2L217.9 120.5M255.0 176.2L262.3 122.2M289.4 168.4L297.8 116.2M261.1 168.4L252.7 115.4M356.7 166.7L371.9 98.1M363.4 173.5L377.7 115.8M386.2 177.1L396.7 119.0M440.5 167.9L452.0 103.9M408.3 167.9L395.4 110.7M426.8 167.8L419.5 115.9M511.9 165.3L516.2 122.3M485.1 165.3L479.5 118.4M577.7 184.3L580.6 136.9M604.1 168.9L593.0 112.3M652.6 167.3L661.9 119.3M722.1 177.1L716.7 109.0M828.6 168.6L834.6 104.0M821.0 164.7L815.6 117.0M848.0 164.7L860.6 120.1M859.4 168.7L871.9 100.9M828.0 168.7L814.8 100.8M835.6 166.3L821.8 114.3M918.3 166.0L929.5 100.9M928.3 162.7L935.7 103.1M895.8 162.7L881.0 99.0M938.8 176.3L950.5 130.8M913.9 176.1L900.1 125.2M946.7 175.3L937.0 112.5M1023.6 176.7L1014.8 119.2M1049.8 175.8L1044.6 121.3M1066.3 174.5L1061.4 124.8M1094.7 174.5L1098.1 129.6M1128.7 160.8L1138.7 88.5M1154.9 176.0L1161.3 126.5M1200.3 172.1L1214.0 115.0M1167.3 172.1L1156.3 118.9M1246.3 167.6L1251.0 116.9M1281.1 174.3L1275.5 114.6M1292.0 182.5L1279.5 130.0M1333.3 168.1L1338.9 118.9M1350.8 162.2L1337.7 99.7M1434.1 172.5L1418.7 107.3M1465.1 172.5L1474.0 105.4"/></svg></div>
+<div class="crowd c1"><svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#130a26" d="M-39.8 300V246.3C-39.8 217.8 -22.7 206.4 2.9 206.4C28.6 206.4 45.7 217.8 45.7 246.3V300ZM-17.0 177.9a20.0 20.0 0 1 0 39.9 0a20.0 20.0 0 1 0 -39.9 0ZM115.6 300V262.8C115.6 238.1 130.5 228.2 152.7 228.2C175.0 228.2 189.8 238.1 189.8 262.8V300ZM135.4 203.5a17.3 17.3 0 1 0 34.6 0a17.3 17.3 0 1 0 -34.6 0ZM160.2 300V256.8C160.2 227.9 177.6 216.3 203.7 216.3C229.7 216.3 247.1 227.9 247.1 256.8V300ZM183.4 187.3a20.3 20.3 0 1 0 40.5 0a20.3 20.3 0 1 0 -40.5 0ZM171.1 300V251.2C171.1 223.5 187.8 212.3 212.8 212.3C237.8 212.3 254.5 223.5 254.5 251.2V300ZM193.3 184.6a19.4 19.4 0 1 0 38.9 0a19.4 19.4 0 1 0 -38.9 0ZM183.8 300V254.0C183.8 228.0 199.4 217.6 222.8 217.6C246.2 217.6 261.8 228.0 261.8 254.0V300ZM204.6 191.6a18.2 18.2 0 1 0 36.4 0a18.2 18.2 0 1 0 -36.4 0ZM187.5 300V256.9C187.5 230.9 203.1 220.6 226.4 220.6C249.7 220.6 265.2 230.9 265.2 256.9V300ZM208.2 194.7a18.1 18.1 0 1 0 36.3 0a18.1 18.1 0 1 0 -36.3 0ZM285.8 300V244.1C285.8 216.7 302.2 205.8 326.8 205.8C351.4 205.8 367.8 216.7 367.8 244.1V300ZM307.7 178.5a19.1 19.1 0 1 0 38.3 0a19.1 19.1 0 1 0 -38.3 0ZM305.6 300V262.4C305.6 236.6 321.1 226.3 344.2 226.3C367.4 226.3 382.9 236.6 382.9 262.4V300ZM326.2 200.5a18.0 18.0 0 1 0 36.1 0a18.0 18.0 0 1 0 -36.1 0ZM335.2 300V257.1C335.2 229.5 351.8 218.4 376.7 218.4C401.5 218.4 418.1 229.5 418.1 257.1V300ZM357.3 190.8a19.3 19.3 0 1 0 38.7 0a19.3 19.3 0 1 0 -38.7 0ZM340.0 300V244.3C340.0 216.0 357.0 204.6 382.5 204.6C408.1 204.6 425.1 216.0 425.1 244.3V300ZM362.7 176.2a19.9 19.9 0 1 0 39.7 0a19.9 19.9 0 1 0 -39.7 0ZM355.5 300V253.2C355.5 227.3 371.0 217.0 394.3 217.0C417.5 217.0 433.1 227.3 433.1 253.2V300ZM376.2 191.1a18.1 18.1 0 1 0 36.2 0a18.1 18.1 0 1 0 -36.2 0ZM410.4 300V250.8C410.4 225.6 425.5 215.5 448.1 215.5C470.7 215.5 485.8 225.6 485.8 250.8V300ZM430.5 190.4a17.6 17.6 0 1 0 35.2 0a17.6 17.6 0 1 0 -35.2 0ZM419.1 300V249.1C419.1 224.6 433.8 214.9 455.9 214.9C477.9 214.9 492.6 224.6 492.6 249.1V300ZM438.7 190.4a17.1 17.1 0 1 0 34.3 0a17.1 17.1 0 1 0 -34.3 0ZM431.9 300V253.8C431.9 225.6 448.8 214.4 474.2 214.4C499.5 214.4 516.4 225.6 516.4 253.8V300ZM454.4 186.2a19.7 19.7 0 1 0 39.5 0a19.7 19.7 0 1 0 -39.5 0ZM501.5 300V261.4C501.5 237.9 515.6 228.5 536.8 228.5C557.9 228.5 572.0 237.9 572.0 261.4V300ZM520.3 205.1a16.4 16.4 0 1 0 32.9 0a16.4 16.4 0 1 0 -32.9 0ZM511.0 300V251.8C511.0 223.6 527.9 212.3 553.3 212.3C578.7 212.3 595.6 223.6 595.6 251.8V300ZM533.6 184.1a19.7 19.7 0 1 0 39.5 0a19.7 19.7 0 1 0 -39.5 0ZM611.0 300V251.6C611.0 227.0 625.8 217.2 647.9 217.2C670.0 217.2 684.7 227.0 684.7 251.6V300ZM630.7 192.6a17.2 17.2 0 1 0 34.4 0a17.2 17.2 0 1 0 -34.4 0ZM614.0 300V264.8C614.0 240.7 628.4 231.1 650.1 231.1C671.8 231.1 686.2 240.7 686.2 264.8V300ZM633.2 207.0a16.9 16.9 0 1 0 33.7 0a16.9 16.9 0 1 0 -33.7 0ZM640.2 300V256.5C640.2 233.1 654.3 223.8 675.3 223.8C696.4 223.8 710.4 233.1 710.4 256.5V300ZM658.9 200.4a16.4 16.4 0 1 0 32.7 0a16.4 16.4 0 1 0 -32.7 0ZM646.8 300V260.3C646.8 234.2 662.5 223.8 685.9 223.8C709.3 223.8 725.0 234.2 725.0 260.3V300ZM667.7 197.8a18.2 18.2 0 1 0 36.5 0a18.2 18.2 0 1 0 -36.5 0ZM807.5 300V260.5C807.5 235.2 822.6 225.1 845.3 225.1C868.0 225.1 883.1 235.2 883.1 260.5V300ZM827.7 199.9a17.7 17.7 0 1 0 35.3 0a17.7 17.7 0 1 0 -35.3 0ZM831.8 300V249.4C831.8 225.4 846.2 215.8 867.9 215.8C889.5 215.8 903.9 225.4 903.9 249.4V300ZM851.0 191.7a16.8 16.8 0 1 0 33.6 0a16.8 16.8 0 1 0 -33.6 0ZM833.1 300V257.4C833.1 234.0 847.2 224.7 868.2 224.7C889.2 224.7 903.2 234.0 903.2 257.4V300ZM851.8 201.3a16.3 16.3 0 1 0 32.7 0a16.3 16.3 0 1 0 -32.7 0ZM842.4 300V261.9C842.4 236.0 857.9 225.7 881.2 225.7C904.6 225.7 920.1 236.0 920.1 261.9V300ZM863.1 199.8a18.1 18.1 0 1 0 36.3 0a18.1 18.1 0 1 0 -36.3 0ZM859.0 300V259.5C859.0 232.0 875.5 221.0 900.3 221.0C925.1 221.0 941.7 232.0 941.7 259.5V300ZM881.1 193.4a19.3 19.3 0 1 0 38.6 0a19.3 19.3 0 1 0 -38.6 0ZM901.6 300V244.6C901.6 216.7 918.3 205.6 943.4 205.6C968.5 205.6 985.2 216.7 985.2 244.6V300ZM923.9 177.7a19.5 19.5 0 1 0 39.0 0a19.5 19.5 0 1 0 -39.0 0ZM960.3 300V247.4C960.3 221.6 975.8 211.3 999.1 211.3C1022.3 211.3 1037.8 221.6 1037.8 247.4V300ZM981.0 185.5a18.1 18.1 0 1 0 36.1 0a18.1 18.1 0 1 0 -36.1 0ZM1018.1 300V251.5C1018.1 227.5 1032.5 218.0 1054.0 218.0C1075.6 218.0 1090.0 227.5 1090.0 251.5V300ZM1037.3 194.0a16.8 16.8 0 1 0 33.5 0a16.8 16.8 0 1 0 -33.5 0ZM1016.9 300V254.4C1016.9 227.6 1033.0 216.9 1057.1 216.9C1081.2 216.9 1097.2 227.6 1097.2 254.4V300ZM1038.4 190.1a18.7 18.7 0 1 0 37.5 0a18.7 18.7 0 1 0 -37.5 0ZM1057.6 300V260.5C1057.6 234.2 1073.4 223.7 1097.1 223.7C1120.7 223.7 1136.5 234.2 1136.5 260.5V300ZM1078.6 197.4a18.4 18.4 0 1 0 36.8 0a18.4 18.4 0 1 0 -36.8 0ZM1084.8 300V258.2C1084.8 233.6 1099.6 223.7 1121.7 223.7C1143.9 223.7 1158.6 233.6 1158.6 258.2V300ZM1104.5 199.1a17.2 17.2 0 1 0 34.4 0a17.2 17.2 0 1 0 -34.4 0ZM1092.7 300V261.0C1092.7 235.1 1108.3 224.7 1131.6 224.7C1154.9 224.7 1170.4 235.1 1170.4 261.0V300ZM1113.5 198.8a18.1 18.1 0 1 0 36.3 0a18.1 18.1 0 1 0 -36.3 0ZM1126.6 300V248.3C1126.6 221.5 1142.6 210.8 1166.7 210.8C1190.8 210.8 1206.9 221.5 1206.9 248.3V300ZM1148.0 184.0a18.8 18.8 0 1 0 37.5 0a18.8 18.8 0 1 0 -37.5 0ZM1127.3 300V248.1C1127.3 221.7 1143.1 211.2 1166.9 211.2C1190.6 211.2 1206.4 221.7 1206.4 248.1V300ZM1148.4 184.8a18.5 18.5 0 1 0 36.9 0a18.5 18.5 0 1 0 -36.9 0ZM1174.0 300V261.4C1174.0 235.9 1189.3 225.7 1212.3 225.7C1235.2 225.7 1250.5 235.9 1250.5 261.4V300ZM1194.4 200.2a17.8 17.8 0 1 0 35.7 0a17.8 17.8 0 1 0 -35.7 0ZM1172.4 300V257.0C1172.4 228.1 1189.7 216.6 1215.7 216.6C1241.7 216.6 1259.0 228.1 1259.0 257.0V300ZM1195.5 187.7a20.2 20.2 0 1 0 40.4 0a20.2 20.2 0 1 0 -40.4 0ZM1228.5 300V254.9C1228.5 229.3 1243.9 219.0 1266.9 219.0C1290.0 219.0 1305.4 229.3 1305.4 254.9V300ZM1249.0 193.4a18.0 18.0 0 1 0 35.9 0a18.0 18.0 0 1 0 -35.9 0ZM1345.7 300V249.9C1345.7 224.2 1361.1 213.9 1384.2 213.9C1407.3 213.9 1422.7 224.2 1422.7 249.9V300ZM1366.2 188.3a18.0 18.0 0 1 0 35.9 0a18.0 18.0 0 1 0 -35.9 0ZM1354.7 300V258.9C1354.7 234.2 1369.5 224.3 1391.8 224.3C1414.0 224.3 1428.8 234.2 1428.8 258.9V300ZM1374.5 199.6a17.3 17.3 0 1 0 34.6 0a17.3 17.3 0 1 0 -34.6 0ZM1361.1 300V264.7C1361.1 240.5 1375.6 230.9 1397.4 230.9C1419.2 230.9 1433.7 240.5 1433.7 264.7V300ZM1380.5 206.7a16.9 16.9 0 1 0 33.9 0a16.9 16.9 0 1 0 -33.9 0ZM1370.0 300V259.1C1370.0 232.3 1386.1 221.6 1410.2 221.6C1434.3 221.6 1450.4 232.3 1450.4 259.1V300ZM1391.5 194.8a18.7 18.7 0 1 0 37.5 0a18.7 18.7 0 1 0 -37.5 0ZM1390.1 300V252.7C1390.1 229.4 1404.1 220.1 1425.1 220.1C1446.1 220.1 1460.1 229.4 1460.1 252.7V300ZM1408.7 196.7a16.3 16.3 0 1 0 32.7 0a16.3 16.3 0 1 0 -32.7 0Z"/><path fill="none" stroke="#130a26" stroke-width="13.5" stroke-linecap="round" d="M299.5 222.2L279.2 122.4M354.2 222.2L376.1 133.1M368.4 232.5L361.3 125.7M560.3 242.6L574.7 171.5M672.4 231.9L692.4 130.0M623.3 231.9L617.7 125.2M674.2 245.5L695.8 157.8M651.9 237.8L634.0 164.7M698.7 237.8L705.0 176.9M844.8 238.7L835.3 151.8M855.3 241.2L830.7 139.0M927.9 237.5L942.0 140.4M1078.0 232.3L1099.8 155.8M1030.1 232.3L1007.5 166.4M1030.3 233.0L1014.7 129.1M1083.9 233.0L1090.4 137.5M1146.3 238.5L1162.5 154.5M1097.1 238.5L1090.1 155.8M1140.5 227.0L1114.8 132.0M1193.2 227.0L1203.5 131.7M1416.5 239.1L1425.7 145.2M1367.0 239.1L1346.9 152.9M1421.6 245.4L1441.1 166.9M1383.4 237.6L1376.7 129.9M1448.4 234.1L1454.7 150.7M1401.7 234.1L1384.6 147.2"/></svg></div>
+<div class="shade"></div><div class="grain"></div></div>
+ <div class="wrap hero-in">
+  <span class="eyebrow"><i></i>Minnesota ticket resale, coming soon</span>
+  <h1>Tickets for any event. <span class="hl">Safe every time.</span></h1>
+  <p>Buy and sell tickets in Minnesota with the payment held until the ticket lands in your account by verified transfer.</p>
+  <form class="search" id="search" role="search" onsubmit="return false">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5f5a72" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+   <label class="sr" for="q">Search events, teams or venues</label>
+   <input id="q" type="search" placeholder="Search events or venues" autocomplete="off" enterkeyhint="search">
+   <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+ </div>
+</section>
+
+<section class="listings" id="tickets">
+ <div class="wrap">
+  <div class="cats" id="cats" role="group" aria-label="Filter by category">
+   <button type="button" class="cat on" data-cat="all" aria-pressed="true">All events</button>
+   <button type="button" class="cat" data-cat="Concerts" aria-pressed="false">Concerts</button>
+   <button type="button" class="cat" data-cat="Pro sports" aria-pressed="false">Pro sports</button>
+   <button type="button" class="cat" data-cat="College sports" aria-pressed="false">College sports</button>
+   <button type="button" class="cat" data-cat="Theater and shows" aria-pressed="false">Theater</button>
+   <button type="button" class="cat" data-cat="Comedy" aria-pressed="false">Comedy</button>
+   <button type="button" class="cat" data-cat="Festivals" aria-pressed="false">Festivals</button>
+  </div>
+  <div class="sample-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg><p>These are sample listings. Real tickets go on sale at launch.</p></div>
+
+  <div class="row-head"><h2>Trending in Minnesota</h2><div class="arrows"><button type="button" class="arw" data-rail="trend" data-dir="-1" aria-label="Scroll trending left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw" data-rail="trend" data-dir="1" aria-label="Scroll trending right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rail" id="trend"></div>
+
+  <div class="row-head" id="all"><h2>All Minnesota tickets</h2><p class="count"><span id="count" aria-live="polite"></span> <button type="button" class="clear" id="clear" hidden>Clear filters</button></p></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><b>No sample listings match that.</b><span>Join the waitlist and tell us what you want tickets for.</span><a class="btn btn-primary" href="#join" data-role="Buyer">Join the waitlist</a></div>
+  <div class="more"><button type="button" class="btn btn-ghost" id="more" hidden>Show all sample listings</button></div>
+ </div>
+</section>
+
+<section class="tint" id="how">
+ <div class="wrap center">
+  <h2>How buying and selling works</h2>
+  <p class="lede">No screenshots, no Venmo to a stranger. The payment waits with us until the verified transfer shows up in your account.</p>
+  <ol class="steps">
+   <li><h3>Seller lists the ticket</h3><p>A verified seller posts the event, section, row and price.</p></li>
+   <li><h3>Buyer pays Ticket Bridge</h3><p>Not the seller. The money is held, and the seller can't touch it yet.</p></li>
+   <li><h3>Official transfer</h3><p>The seller sends the ticket through a verified transfer site, like Ticketmaster, AXS or SeatGeek.</p></li>
+   <li><h3>Seller gets paid</h3><p>Once the ticket shows up in the buyer's account, the money is released.</p></li>
+  </ol>
+  <div class="rule" style="background:#fff">
+   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l8 3.5v5.5c0 4.6-3.4 8-8 9.5-4.6-1.5-8-4.9-8-9.5V6.5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+   <div><strong>Our one rule: verified transfers only</strong><p>Every ticket must be sent through a verified transfer site such as Ticketmaster, AXS, SeatGeek or the venue's official app. No screenshots, PDFs or paper handoffs, so a ticket can never be sold twice.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="safe">
+ <div class="wrap safe-grid">
+  <div class="safe-intro">
+   <h2>Safe ticket resale, built for Minnesota fans.</h2>
+   <p class="lede">Ticket scams in Facebook groups and on Craigslist cost fans real money every season: fake PDFs, one screenshot sold three times, sellers who disappear after the payment. Here's how <span data-name>Ticket Bridge</span> stops each one.</p>
+  </div>
+  <ul class="safe-list">
+    <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><div><h3>Money held until delivery</h3><p>You pay Ticket Bridge, not a stranger. The seller is paid only after the ticket is in your account.</p></div></li>
+    <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 5v14"/></svg></div><div><h3>Verified transfers only</h3><p>Every ticket moves through Ticketmaster, AXS, SeatGeek or the venue's own app, so it can't be sold twice.</p></div></li>
+    <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><div><h3>Verified sellers</h3><p>Sellers confirm who they are before they can list. There's a real person behind every seat.</p></div></li>
+    <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><div><h3>Money back if it never arrives</h3><p>If the transfer never comes, you get a full refund. No chasing anyone down.</p></div></li>
+    <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h3>Lower fees</h3><p>Fees are planned to stay well under the big national resale sites, for buyers and sellers.</p></div></li>
+    <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>Local feel</h3><p>Built in Minnesota first, for Twin Cities, Duluth and Rochester fans buying from each other.</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<section id="who" style="padding-top:0">
+ <div class="wrap">
+  <div class="sides">
+   <div class="side b"><span class="who">For buyers</span><h3>Get a real ticket, every time.</h3>
+    <ul>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Your money is held until the ticket reaches your account</li>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Money back if the seller doesn't deliver</li>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Clear prices and lower fees</li>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sports, concerts, theater and more</li>
+    </ul>
+    <a class="btn btn-primary" href="#join" data-role="Buyer">I want to buy tickets</a></div>
+   <div class="side s"><span class="who">For sellers</span><h3>Can't make it? Sell your seats safely.</h3>
+    <ul>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6246e" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Guaranteed payment once your transfer goes through</li>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6246e" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>No meeting strangers or chasing payments</li>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6246e" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Keep more of your money with lower fees</li>
+     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6246e" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Reach fans who actually want to go</li>
+    </ul>
+    <a class="btn btn-ghost" href="#join" data-role="Seller">I want to sell tickets</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" class="tint">
+ <div class="wrap">
+  <div class="center"><h2>Questions about Ticket Bridge</h2></div>
+  <div class="faq">
+   <details><summary>Is Ticket Bridge live yet?</summary><p>Not yet. It's being built now. Join the waitlist and you'll be the first to know when buying and selling opens.</p></details>
+   <details><summary>How does the payment protection work?</summary><p>When you buy, you pay Ticket Bridge, not the seller. We hold the money until the ticket is transferred to your account through a verified transfer site. Then the seller is paid.</p></details>
+   <details><summary>What counts as a verified transfer?</summary><p>An official transfer through a ticketing platform such as Ticketmaster, AXS, SeatGeek or the venue's own app. Screenshots, PDFs and paper tickets aren't accepted.</p></details>
+   <details><summary>What if the seller never sends the ticket?</summary><p>Then the seller doesn't get paid, and you get your money back.</p></details>
+   <details><summary>What events can I buy or sell?</summary><p>Any event, from pro and college sports to concerts, theater, comedy and festivals, as long as the ticket can be sent by verified transfer. We're launching in Minnesota first.</p></details>
+   <details><summary>How much are the fees?</summary><p>Lower than the big national resale sites. Exact fees will be shared before launch, and waitlist members hear first.</p></details>
+   <details><summary>Is it safe to buy resale tickets in Minnesota?</summary><p>It is when the money is protected. On Ticket Bridge you never pay the seller directly, and every ticket arrives by verified transfer, so you get a real ticket or your money back.</p></details>
+   <details><summary>Which Minnesota venues will be covered?</summary><p>Any venue whose tickets can be sent by verified transfer, including U.S. Bank Stadium, Target Center, Target Field, Xcel Energy Center, Allianz Field, the Orpheum and State Theatre, First Avenue, AMSOIL Arena and Mayo Civic Center.</p></details>
+   <details><summary>Will there be an app?</summary><p>Yes. The website comes first, and a phone app is planned after that.</p></details>
+   <details><summary>Does joining the waitlist cost anything?</summary><p>No. It's free, and we'll only email you about the launch.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="join" id="join">
+ <div class="wrap join-grid">
+  <div>
+      <h2>Get first access to Minnesota tickets.</h2>
+   <p class="lede">Sign up free. Tell us whether you buy, sell or both, and which events you care about.</p>
+   <ul class="perks">
+    <li><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="M5 12l5 5 9-10"/></svg></span>Early access before the public launch</li>
+    <li><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="M5 12l5 5 9-10"/></svg></span>Launch perks for early members</li>
+    <li><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="M5 12l5 5 9-10"/></svg></span>A say in the first events we support</li>
+   </ul>
+  </div>
+  <form name="waitlist" id="waitlist" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+   <div id="fields">
+    <input type="hidden" name="form-name" value="waitlist">
+    <input type="hidden" name="subject" value="New Ticket Bridge waitlist signup">
+    <p class="bot"><label>Leave this empty <input id="bot" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="f"><label for="fname">Your name</label><input id="fname" type="text" name="name" autocomplete="name" required placeholder="First and last name"></div>
+    <div class="f"><label for="femail">Email</label><input id="femail" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></div>
+    <fieldset class="f"><legend>I want to</legend>
+     <div class="opts">
+      <label><input id="r-buy" type="radio" name="role" value="Buyer">Buy</label>
+      <label><input id="r-sell" type="radio" name="role" value="Seller">Sell</label>
+      <label><input id="r-both" type="radio" name="role" value="Both">Both</label>
+     </div>
+    </fieldset>
+    <fieldset class="f"><legend>Events I care about</legend>
+     <div class="chk">
+      <label><input id="e1" type="checkbox" name="events[]" value="Pro sports">Pro sports</label>
+      <label><input id="e2" type="checkbox" name="events[]" value="College sports">College sports</label>
+      <label><input id="e3" type="checkbox" name="events[]" value="Concerts">Concerts</label>
+      <label><input id="e4" type="checkbox" name="events[]" value="Theater and shows">Theater and shows</label>
+      <label><input id="e5" type="checkbox" name="events[]" value="Comedy">Comedy</label>
+      <label><input id="e6" type="checkbox" name="events[]" value="Festivals">Festivals</label>
+     </div>
+    </fieldset>
+    <div class="f"><label for="fcity">City or area <span style="font-weight:500;color:var(--muted)">(optional)</span></label><input id="fcity" type="text" name="city" autocomplete="address-level2" placeholder="Minneapolis, St. Paul, Duluth…"></div>
+    <button class="btn btn-primary" type="submit" id="go">Join the waitlist</button>
+    <p class="note">Free to join. We'll only email you about the launch.</p>
+   </div>
+   <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap venues"><h2>Popular Minnesota venues</h2><ul><li>U.S. Bank Stadium</li><li>Target Center</li><li>Target Field</li><li>Xcel Energy Center</li><li>Allianz Field</li><li>Orpheum Theatre</li><li>State Theatre</li><li>First Avenue</li><li>Ordway Center</li><li>AMSOIL Arena</li><li>DECC</li><li>Mayo Civic Center</li></ul></div>
+ <div class="wrap">
+  <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 9H51a9 9 0 0 1 9 9v8a6 6 0 0 0 0 12v8a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9v-8a6 6 0 0 0 0-12v-8a9 9 0 0 1 9-9z" fill="#fff"/><path d="M17.5 43v-3.5c0-9.6 6.6-17 14.5-17s14.5 7.4 14.5 17V43" fill="none" stroke="#6d28d9" stroke-width="6" stroke-linecap="round"/><path d="M12.5 44.5h39" stroke="#ff3d8b" stroke-width="5.5" stroke-linecap="round"/></svg><span data-name>Ticket Bridge</span></a>
+  <div>Safe ticket resale. Coming soon. &copy; <span id="yr">2026</span> <span data-name>Ticket Bridge</span></div>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== Site name: change it here, in one place ===== */
+const SITE_NAME = "Ticket Bridge";
+/* ==================================================== */
+document.querySelectorAll("[data-name]").forEach(el => { el.textContent = SITE_NAME; });
+
+const yr = document.getElementById("yr");
+yr.textContent = new Date().getFullYear();
+
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+
+
+/* Crowd depth: layers drift at different speeds as you scroll, and with the pointer on desktop */
+const layers = [[".c3", .3, 6], [".c2", .18, 10], [".c1", .08, 16]].map(([sel, sy, px]) => [document.querySelector(sel), sy, px]).filter(l => l[0]);
+const hero = document.querySelector(".hero");
+const mq = m => !!(window.matchMedia && window.matchMedia(m).matches);
+const still = mq("(prefers-reduced-motion: reduce)");
+let mx = 0, ticking = false;
+const paint = () => {
+  ticking = false;
+  const y = Math.min(window.scrollY, hero.offsetHeight);
+  layers.forEach(([el, sy, px]) => { el.style.transform = "translate3d(" + (mx * px).toFixed(1) + "px," + (y * sy).toFixed(1) + "px,0)"; });
+};
+const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+if (!still && layers.length) {
+  window.addEventListener("scroll", ask, { passive: true });
+  if (mq("(pointer: fine)")) hero.addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; ask(); });
+  paint();
+}
+/* ===== Sample listings (placeholders until real sellers list at launch) ===== */
+const ICONS = {
+  Concerts: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  Pro: '<path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-5h6v5"/>',
+  College: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/>',
+  Theater: '<path d="M4 4h16v6a8 8 0 01-16 0z"/><path d="M9 9h.01M15 9h.01M9 13c1.5 1.5 4.5 1.5 6 0"/>',
+  Comedy: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  Festivals: '<path d="M3 20L12 4l9 16z"/><path d="M12 4v16M8 20l4-6 4 6"/>'
+};
+const LISTINGS = [
+  { t: "Pop superstar stadium tour", cat: "Concerts", v: "U.S. Bank Stadium", c: "Minneapolis", d: "2027-06-19", tm: "7:00 PM", p: 165, n: 210 },
+  { t: "Arena concert night", cat: "Concerts", v: "Target Center", c: "Minneapolis", d: "2027-03-12", tm: "7:30 PM", p: 68, n: 24 },
+  { t: "Pro football home game", cat: "Pro sports", v: "U.S. Bank Stadium", c: "Minneapolis", d: "2027-09-12", tm: "12:00 PM", p: 142, n: 88 },
+  { t: "Pro baseball home opener", cat: "Pro sports", v: "Target Field", c: "Minneapolis", d: "2027-04-02", tm: "3:10 PM", p: 36, n: 41 },
+  { t: "Pro basketball home game", cat: "Pro sports", v: "Target Center", c: "Minneapolis", d: "2027-02-10", tm: "7:00 PM", p: 48, n: 52 },
+  { t: "Pro hockey home game", cat: "Pro sports", v: "Xcel Energy Center", c: "St. Paul", d: "2027-01-26", tm: "7:00 PM", p: 55, n: 37 },
+  { t: "Pro soccer home match", cat: "Pro sports", v: "Allianz Field", c: "St. Paul", d: "2027-04-17", tm: "7:30 PM", p: 42, n: 33 },
+  { t: "Touring Broadway musical", cat: "Theater and shows", v: "Orpheum Theatre", c: "Minneapolis", d: "2027-02-20", tm: "2:00 PM", p: 79, n: 96 },
+  { t: "Classic musical revival", cat: "Theater and shows", v: "Ordway Center", c: "St. Paul", d: "2027-03-20", tm: "7:30 PM", p: 65, n: 11 },
+  { t: "College hockey rivalry", cat: "College sports", v: "AMSOIL Arena", c: "Duluth", d: "2027-01-29", tm: "7:07 PM", p: 32, n: 12 },
+  { t: "Rock tribute night", cat: "Concerts", v: "DECC Symphony Hall", c: "Duluth", d: "2027-02-27", tm: "7:30 PM", p: 35, n: 8 },
+  { t: "Country music night", cat: "Concerts", v: "Mayo Civic Center", c: "Rochester", d: "2027-03-06", tm: "7:30 PM", p: 59, n: 14 },
+  { t: "Stand-up comedy tour", cat: "Comedy", v: "State Theatre", c: "Minneapolis", d: "2027-02-05", tm: "8:00 PM", p: 45, n: 64 },
+  { t: "Summer music festival, 3-day pass", cat: "Festivals", v: "Festival grounds", c: "Twin Cities area", d: "2027-07-16", tm: "Gates 11:00 AM", p: 189, n: 58 },
+  { t: "Indie rock double bill", cat: "Concerts", v: "First Avenue", c: "Minneapolis", d: "2027-01-15", tm: "8:00 PM", p: 38, n: 7 }
+];
+const PAGE = 8;
+const $id = id => document.getElementById(id);
+const grid = $id("grid"), countEl = $id("count"), empty = $id("empty"), q = $id("q"), moreBtn = $id("more"), clearBtn = $id("clear");
+let cat = "all", expanded = false;
+const artKey = c => c.split(" ")[0];
+const icon = (l, sz) => '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[artKey(l.cat)] + '</svg>';
+const dt = l => new Date(l.d + "T12:00:00");
+const wk = l => dt(l).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const check = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg>';
+const alertAttrs = l => ' href="#join" data-alert="' + l.cat + '"';
+
+/* Trending: most tickets listed */
+const trending = LISTINGS.map((l, i) => ({ l, i })).sort((a, b) => b.l.n - a.l.n).slice(0, 6);
+$id("trend").innerHTML = trending.map(({ l }, r) =>
+  '<a class="trend"' + alertAttrs(l) + ' aria-label="' + l.t + ', ' + wk(l) + ', get alerts">' +
+  '<div class="card-art g-' + artKey(l.cat) + '">' + '<span class="samp">Sample</span>' + icon(l, 54) + '<span class="rank" aria-hidden="true">' + (r + 1) + '</span></div>' +
+  '<div class="trend-body"><b>' + l.t + '</b><span>' + wk(l) + ' · ' + l.v + ', ' + l.c + '</span><span class="fr">From $' + l.p + '</span></div></a>').join("");
+
+/* All tickets grid */
+grid.innerHTML = LISTINGS.map((l, i) => {
+  const mon = dt(l).toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  return '<article class="card" data-i="' + i + '">' +
+    '<div class="card-art g-' + artKey(l.cat) + '" aria-hidden="true"><span class="date"><small>' + mon + '</small><b>' + dt(l).getDate() + '</b></span><span class="samp">Sample</span>' + icon(l, 48) + '</div>' +
+    '<div class="card-body"><h3>' + l.t + '</h3><p class="venue">' + l.v + ', ' + l.c + '</p><p class="when">' + wk(l) + ' · ' + l.tm + '</p>' +
+    '<span class="vt">' + check + 'Verified transfer</span>' +
+    '<div class="price"><div><span>From </span><b>$' + l.p + '</b></div><span>' + l.n + ' tickets listed</span></div>' +
+    '<a class="btn btn-soft"' + alertAttrs(l) + ' aria-label="Get alerts for ' + l.t + '">Get alerts</a></div></article>';
+}).join("");
+const cards = [...grid.children];
+const catLabel = c => ({ "Theater and shows": "Theater" }[c] || c);
+const filter = () => {
+  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const filtering = cat !== "all" || words.length > 0;
+  let match = 0, shown = 0;
+  cards.forEach((el, i) => {
+    const l = LISTINGS[i];
+    const hay = (l.t + " " + l.cat + " " + l.v + " " + l.c).toLowerCase();
+    const ok = (cat === "all" || l.cat === cat) && words.every(w => hay.includes(w));
+    if (ok) match++;
+    const show = ok && (filtering || expanded || match <= PAGE);
+    el.hidden = !show; el.style.display = show ? "" : "none";
+    if (show) shown++;
+  });
+  countEl.textContent = filtering ? match + " sample listing" + (match === 1 ? "" : "s") + (cat !== "all" ? " in " + catLabel(cat) : "") : LISTINGS.length + " sample listings";
+  clearBtn.hidden = !filtering;
+  empty.hidden = match > 0;
+  moreBtn.hidden = filtering || expanded || LISTINGS.length <= PAGE;
+  moreBtn.textContent = "Show all " + LISTINGS.length + " sample listings";
+};
+const setCat = c => {
+  cat = c;
+  document.querySelectorAll(".cat").forEach(x => { const on = x.dataset.cat === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+  filter();
+};
+const toAll = () => { const r = $id("all").getBoundingClientRect(); if (r.top > innerHeight * 0.6 || r.top < 0) $id("all").scrollIntoView(); };
+$id("cats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (!b) return; setCat(b.dataset.cat);  });
+if (innerWidth < 400) q.placeholder = "Search events";
+q.addEventListener("input", filter);
+$id("search").addEventListener("submit", () => { if (cat !== "all") setCat("all"); filter(); toAll(); });
+moreBtn.addEventListener("click", () => { expanded = true; filter(); });
+clearBtn.addEventListener("click", () => { q.value = ""; setCat("all"); });
+document.querySelectorAll(".arw").forEach(b => b.addEventListener("click", () => {
+  const rail = $id(b.dataset.rail); rail.scrollBy({ left: b.dataset.dir * rail.clientWidth * 0.8, behavior: "smooth" });
+}));
+filter();
+
+const form = document.getElementById("waitlist");
+const fields = document.getElementById("fields");
+const msg = document.getElementById("msg");
+const go = document.getElementById("go");
+/* Preview copy: sign-ups start saving once the site is on its own web address. */
+const preview = /github\.io$/i.test(location.hostname) || !/^https?:$/.test(location.protocol);
+
+document.querySelectorAll("[data-role]").forEach(a => a.addEventListener("click", () => {
+  const r = form.querySelector('input[name="role"][value="' + a.dataset.role + '"]');
+  if (r) r.checked = true;
+}));
+
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-alert]"); if (!a) return;
+  const r = form.querySelector('input[name="role"][value="Buyer"]');
+  if (r && !form.querySelector('input[name="role"]:checked')) r.checked = true;
+  const cb = form.querySelector('input[name="events[]"][value="' + a.dataset.alert + '"]');
+  if (cb) cb.checked = true;
+});
+const show = (type, text) => { msg.className = "msg " + type; msg.textContent = text; };
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const success = first => {
+  fields.style.display = "none";
+  msg.className = "";
+  msg.style.display = "block";
+  msg.innerHTML = '<div class="done"><span class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span><h3>You\'re on the list' + (first ? ", " + esc(first) : "") + '!</h3><p>We\'ll email you as soon as ' + esc(SITE_NAME) + ' launches.</p></div>';
+};
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const role = form.querySelector('input[name="role"]:checked');
+  if (!name) { show("err", "Please add your name."); document.getElementById("fname").focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show("err", "Please enter a valid email address."); document.getElementById("femail").focus(); return; }
+  if (!role) { show("err", "Please choose buy, sell or both."); return; }
+  if (preview) { show("info", "This is a preview. Sign-ups start saving once the site is live on its own web address."); return; }
+  go.disabled = true; go.textContent = "Joining…";
+  try {
+    const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    success(name.split(/\s+/)[0]);
+    form.reset();
+  } catch (err) {
+    go.disabled = false; go.textContent = "Join the waitlist";
+    show("err", "Something went wrong. Please try again in a moment.");
+  }
+});
+}
+</script>
+</body>
+</html>
